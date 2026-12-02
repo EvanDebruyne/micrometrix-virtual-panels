@@ -69,18 +69,26 @@ html.bare .bezel{border-radius:0;box-shadow:none}
 #dev .c-info{color:#60A5FA}
 .f14{font-size:14px}.f20{font-size:20px}.f28{font-size:28px}.f32{font-size:32px}.f48{font-size:48px}
 #top{position:absolute;left:0;top:0;width:800px;height:44px;background:#141C26;border-bottom:1px solid #3A4656}
-#top .logo{position:absolute;left:14px;top:5px;width:150px;height:33px;display:block;cursor:pointer}
-#top .brand{position:absolute;left:178px;top:0;line-height:43px;color:#22D3EE;font-size:20px;font-weight:500}
+#top .logo{position:absolute;left:76px;top:5px;width:150px;height:33px;display:block;cursor:pointer}
+#top .brand{position:absolute;left:240px;top:0;line-height:43px;color:#22D3EE;font-size:20px;font-weight:500}
 #top .title{display:none}   /* page name dropped 0.9.57 */
 #top .caldue{position:absolute;top:6px;height:32px;line-height:26px;padding:0 10px;border:2px solid #F87171;border-radius:6px;font-size:20px;font-weight:500;cursor:pointer}
 #top .clock{position:absolute;right:14px;top:0;line-height:43px;color:#8B98A9;font-size:20px;font-variant-numeric:tabular-nums}
 #top .nflush{position:absolute;right:134px;top:0;line-height:43px;color:#8B98A9;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
-#nav{position:absolute;left:0;top:44px;width:110px;height:436px;background:#141C26;border-right:1px solid #3A4656;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center}
-#nav .it{width:94px;height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:10px;color:#8B98A9;cursor:pointer}
-#nav .it svg{width:28px;height:28px;fill:currentColor}
-#nav .it span{font-size:20px}
+/* 0.9.79: the rail is a drawer. The menu button (top left) opens it over the screen; a tap outside closes it. */
+.menub{width:72px;height:44px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
+.menub i{display:block;width:30px;height:3px;background:#E6EDF3;border-radius:1px;box-shadow:0 10px 0 #E6EDF3,0 -10px 0 #E6EDF3}
+#top .menub{position:absolute;left:0;top:0}
+#navBack{position:absolute;left:0;top:0;width:800px;height:480px;background:rgba(0,0,0,.5);display:none;z-index:5}
+#navBack.open{display:block}
+#nav{position:absolute;left:0;top:0;width:250px;height:480px;box-sizing:border-box;padding:0 10px 10px 0;background:#141C26;border-right:1px solid #3A4656;display:none;flex-direction:column;z-index:6}
+#nav.open{display:flex}
+#nav .mh{height:44px;flex:none;display:flex;align-items:center;gap:4px;color:#E6EDF3;font-size:20px;cursor:pointer;border-bottom:1px solid #3A4656;margin-bottom:8px}
+#nav .it{flex:1;margin-left:10px;padding-left:16px;display:flex;flex-direction:row;align-items:center;gap:16px;border-radius:10px;color:#8B98A9;cursor:pointer}
+#nav .it svg{width:28px;height:28px;fill:currentColor;flex:none}
+#nav .it span{font-size:28px}
 #nav .it.on{background:#1B2635;color:#22D3EE}
-#content{position:absolute;left:110px;top:44px;width:690px;height:436px;padding:14px}
+#content{position:absolute;left:0;top:44px;width:800px;height:436px;padding:14px}
 .scr{position:absolute;inset:14px;display:none;flex-direction:column}
 .scr.on{display:flex}
 .card{background:#141C26;border:1px solid #3A4656;border-radius:12px;padding:12px}
@@ -145,6 +153,8 @@ html.bare .bezel{border-radius:0;box-shadow:none}
 #service .dcard{padding:14px}
 #service .drow{height:36px}
 #service .srow{height:56px;display:flex;gap:10px}
+#svList{flex:1;min-height:0;display:none;flex-direction:column;gap:8px;overflow-y:auto}
+#svList .mrow{padding-left:24px}
 #svStrip{height:52px;flex:none;display:flex;align-items:center;gap:16px}
 #svStrip .btn{width:150px;height:52px;font-size:28px}
 #svStrip .ct{font-size:28px;color:#E6EDF3;flex:1}
@@ -224,7 +234,7 @@ html.bare .bezel{border-radius:0;box-shadow:none}
 <div class="wrap">
   <div class="head">
     <h1>SCM Model 247 &mdash; virtual panel</h1>
-    <div class="sub">Interactive simulation of the touchscreen, built from firmware v0.9.76. Tap the screen as you would the real one. No hardware, nothing is written anywhere.</div>
+    <div class="sub">Interactive simulation of the touchscreen, built from firmware v0.9.81. Tap the screen as you would the real one. No hardware, nothing is written anywhere.</div>
   </div>
 
   <div class="grid">
@@ -234,6 +244,7 @@ html.bare .bezel{border-radius:0;box-shadow:none}
           <div id="dev" aria-label="SCM instrument screen">
             <!-- top bar -->
             <div id="top">
+              <div class="menub" id="menuBtn" title="Menu"><i></i></div>
               <img class="logo" id="logo" alt="Micrometrix" src="data:image/png;base64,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">
               <div class="brand">SCM Model 247</div>
               <div class="title" id="scrTitle" style="left:0"></div>
@@ -241,8 +252,10 @@ html.bare .bezel{border-radius:0;box-shadow:none}
               <div class="nflush" id="nflush"></div>
               <div class="clock" id="clock">--:--:--</div>
             </div>
-            <!-- nav rail -->
+            <!-- menu drawer (0.9.79; was the nav rail) -->
+            <div id="navBack"></div>
             <div id="nav">
+              <div class="mh" id="navHead"><div class="menub"><i></i></div><span>Menu</span></div>
               <div class="it on" data-s="scm"><svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3z"/></svg><span>SCM</span></div>
               <div class="it" data-s="trend"><svg viewBox="0 0 24 24"><path d="M12 6 3 15l2.1 2.1L12 10.2l6.9 6.9L21 15z"/></svg><span>Trend</span></div>
               <div class="it" data-s="scope"><svg viewBox="0 0 24 24"><path d="M12 5C6.5 5 2.6 9.1 1 12c1.6 2.9 5.5 7 11 7s9.4-4.1 11-7c-1.6-2.9-5.5-7-11-7zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg><span>Scope</span></div>
@@ -285,6 +298,7 @@ html.bare .bezel{border-radius:0;box-shadow:none}
                   </div>
                   <canvas id="trC" width="638" height="0"></canvas>
                   <div class="axl" id="trYt" style="left:14px;top:50px">+100</div>
+                  <div class="axl" id="trYm" style="left:14px;top:150px"></div>
                   <div class="axl" id="trYb" style="left:14px;bottom:48px">-100</div>
                   <div class="axx" id="trX0" style="left:14px;bottom:16px"></div>
                   <div class="axx" id="trX1" style="left:0;right:0;text-align:center;bottom:16px"></div>
@@ -332,22 +346,24 @@ html.bare .bezel{border-radius:0;box-shadow:none}
               <!-- SERVICE -->
               <div class="scr" id="service">
                 <div id="svStrip"><div class="btn" id="svBack">&#8249;&nbsp;&nbsp;Back</div><span class="ct">Service &amp; Calibration</span><div class="btn" id="svUnlock">Unlock</div></div>
-                <div class="card dcard">
+                <div class="card dcard" id="svCard">
                   <div class="drow"><span class="n">Status</span><span class="v" id="svState">-</span></div>
                   <div class="drow"><span class="n">Last calibrated</span><span class="v" id="svLast">-</span></div>
                   <div class="drow" id="svIntRow" style="cursor:pointer;border-radius:8px;margin:0 -6px;padding:0 6px"><span class="n">Interval</span><span class="v" id="svInt">-</span></div>
                   <div class="drow" id="svDriveRow" style="cursor:pointer;border-radius:8px;margin:0 -6px;padding:0 6px"><span class="n">Relay drive</span><span class="v" id="svDrive">-</span></div>
                 </div>
                 <div class="status" id="svMsg"></div>
-                <div class="srow">
-                  <div class="btn g" id="svMark">Mark calibrated</div>
-                  <div class="btn g" id="svZero">Clear zero</div>
-                  <div class="btn g" id="svPin">Change PIN</div>
-                </div>
-                <div class="srow">
-                  <div class="btn g" id="svPid">PID: On</div>
-                  <div class="btn g" id="svClean">Clean: On</div>
-                  <div class="btn g c-crit" id="svReset">Factory reset</div>
+                <!-- unlocked view (0.9.80): everything the PIN allows, as a list in place of the status card -->
+                <div id="svList">
+                  <div class="mrow" id="svMark">Mark calibrated</div>
+                  <div class="mrow" id="svIntItem">Calibration interval</div>
+                  <div class="mrow" id="svCalItem">Calibration values<span class="ar">&#8250;</span></div>
+                  <div class="mrow" id="svDriveItem">Relay drive</div>
+                  <div class="mrow" id="svPid">PID feature</div>
+                  <div class="mrow" id="svClean">Cleaning feature</div>
+                  <div class="mrow" id="svZero">Clear zero</div>
+                  <div class="mrow" id="svPin">Change PIN</div>
+                  <div class="mrow c-crit" id="svReset">Factory reset</div>
                 </div>
               </div>
 
@@ -452,6 +468,11 @@ html.bare .bezel{border-radius:0;box-shadow:none}
           <button class="sc on" data-g="usb" data-v="in">Inserted</button>
           <button class="sc" data-g="usb" data-v="out">Removed</button>
         </div>
+        <div class="row"><span class="lab">Clock</span>
+          <button class="sc on" data-g="clock" data-v="set">Set</button>
+          <button class="sc" data-g="clock" data-v="lost">Lost at power-off</button>
+          <button class="sc" data-g="clock" data-v="dip">Supply dip</button>
+        </div>
         <div class="row"><span class="lab">Time speed</span>
           <button class="sc on" data-g="speed" data-v="1">&times;1</button>
           <button class="sc" data-g="speed" data-v="10">&times;10</button>
@@ -551,6 +572,10 @@ function pad2(n){ return (n<10?'0':'')+n; }
 function tm(t){ const d=new Date(t*1000); return {y:d.getFullYear(),mo:d.getMonth()+1,d:d.getDate(),h:d.getHours(),mi:d.getMinutes(),s:d.getSeconds()}; }
 function dateStr(t){ const x=tm(t); return x.y+'-'+pad2(x.mo)+'-'+pad2(x.d); }
 function timeStr(t, sec){ const x=tm(t); return pad2(x.h)+':'+pad2(x.mi)+(sec?':'+pad2(x.s):''); }
+// Clock not set (0.9.77): a clock chip that loses power starts again at 2000-01-01 00:00:00 and counts on. A date before 2025 means it has not been set.
+function clockUnset(){ return tm(S.t).y < 2025; }
+// Move the clock. What runs from millis() on the real unit (clean cycle, next flush, start-up settle) keeps its place.
+function setClock(t){ const d = t - S.t; S.t = t; S.lastClean += d; S.phaseStart += d; if (S.startupUntil) S.startupUntil += d; }
 function stamp(t){ return dateStr(t)+' '+timeStr(t,true); }
 function durShort(s){ s=Math.max(0,Math.floor(s)); const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; return h? h+':'+pad2(m)+':'+pad2(x) : m+':'+pad2(x); }
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -724,14 +749,17 @@ const EXPORT = [ {tag:'Last15Min',w:900,name:'Last 15 minutes',said:'15 minutes'
   {tag:'LastWeek',w:604800,name:'Last week',said:'week'}, {tag:'Last2Weeks',w:1209600,name:'Last 2 weeks',said:'2 weeks'}, {tag:'LastMonth',w:2678400,name:'Last month',said:'month'}, {tag:'All',w:0,name:'All stored data',said:''} ];
 function doExport(kind){
   if (!S.usb){ S.exportStatus='No USB stick'; return; }
-  const e = EXPORT[kind];
-  const name = 'Export_'+dateStr(S.t)+'_'+e.tag+'.csv';
+  const e = EXPORT[kind]; const cu = clockUnset();
+  // A time window counts back from the clock, so it needs one that is set. All stored data does not (0.9.77): it exports every day file held.
+  if (e.w && cu){ S.exportStatus='Clock not set. Set the date and time, or export All stored data.'; renderUsb(); return; }
+  const name = cu ? 'Export_ClockNotSet_'+e.tag+'.csv' : 'Export_'+dateStr(S.t)+'_'+e.tag+'.csv';
   // one file: interval rows and the 5 s clean-cycle detail merged in time order (as the firmware does per day)
   const cutoff = e.w ? S.t - e.w : 0; const all=[]; let crows=0;
-  for (const k of Object.keys(S.files).sort()) if (S.files[k].kind==='day') for (const row of S.files[k].rows){ if (rowEpoch(row) >= cutoff){ const cl=k.includes('_clean'); all.push({t:rowEpoch(row), c:cl, row}); if (cl) crows++; } }
+  for (const k of Object.keys(S.files).sort()) if (S.files[k].kind==='day') for (const row of S.files[k].rows){ if (rowEpoch(row) >= cutoff){ const cl=k.includes('_clean'); all.push({t:rowEpoch(row), c:cl, row, d:k.slice(0,10)}); if (cl) crows++; } }
   if (!all.length){ S.exportStatus = e.w ? 'No log rows in the last '+e.said : 'No log rows stored'; renderUsb(); return; }
   all.sort((a,b)=>a.t-b.t || (a.c?1:0)-(b.c?1:0)); const rows=[LOG_HEADER].concat(all.map(x=>x.row));
-  S.exportStatus = (crows ? 'Exported '+all.length+' rows ('+crows+' clean-cycle detail).' : 'Exported '+all.length+' rows.')+' Safe to remove the stick.';
+  const nd = new Set(all.map(x=>x.d)).size, from = ' rows from '+nd+' day'+(nd===1?'':'s');
+  S.exportStatus = (crows ? 'Exported '+all.length+from+' ('+crows+' clean-cycle detail).' : 'Exported '+all.length+from+'.')+' Safe to remove the stick.';
   S.files[name] = { rows, kind:'export', col:'#22D3EE' };
   S.lastExport = name; S.lastKind = kind;
   renderUsb(name);
@@ -748,7 +776,7 @@ function flushClose(){
   S.fl = {n:0, v:0, h:0, r:0, vpp:0};
 }
 function histTick(){
-  const idx = Math.floor(S.t/PERIOD);
+  const idx = (clockUnset() && S.per) ? S.per.idx : Math.floor(S.t/PERIOD);   // not set: no period boundary from a clock reading 2000
   if (!S.per) { S.per = newPer(idx); }
   const P = S.per;
   if (samplingNow()){
@@ -788,6 +816,7 @@ function seedHistory(){
 // ------------------------------------------------------------------ cal due + service
 function calStatus(){
   if (S.calInt===0) return {st:'off',d:0};
+  if (clockUnset()) return {st:'noclock',d:0};
   const due = S.calLast + S.calInt*86400;
   return S.t < due ? {st:'ok', d:Math.ceil((due-S.t)/86400)} : {st:'due', d:Math.floor((S.t-due)/86400)};
 }
@@ -803,9 +832,11 @@ function tryUnlock(txt){
 // ------------------------------------------------------------------ rendering: top bar + SCM
 let blink=false;
 function renderTop(){
-  $('clock').textContent = timeStr(S.t,true);
+  const ck=$('clock'), cu=clockUnset();   // not set (0.9.77): say what to do, amber, instead of a time that is no time of day
+  ck.textContent = cu ? 'SET CLOCK' : timeStr(S.t,true); ck.style.color = cu ? '#FBBF24' : '';
+  document.querySelectorAll('.sc[data-g="clock"]').forEach(x=>x.classList.toggle('on', x.dataset.v==='lost' ? cu : x.dataset.v==='set' ? !cu : false));
   const cs = calStatus(), cd=$('caldue'), tt=$('scrTitle');
-  const brandRight = 178 + measure('SCM Model 247',20,500) + 14;
+  const brandRight = 240 + measure('SCM Model 247',20,500) + 14;
   tt.style.left = brandRight+'px'; cd.style.left = brandRight+'px';
   if (cs.st==='due'){ tt.style.display='none'; cd.style.display='block'; cd.style.background = blink?'#F87171':'transparent'; cd.style.color = blink?'#fff':'#F87171'; }
   else { tt.style.display='block'; cd.style.display='none'; }
@@ -843,11 +874,13 @@ const trC=$('trC');
 function traceOn(i){ if (i===1 && !S.featPid) return false; if (i===2 && !S.featClean) return false; return (S.traces>>i)&1; }
 function renderTrend(){
   const card = trC.parentElement; const W = card.clientWidth - 24, H = card.clientHeight - 24;
-  const cw = Math.round(W*0.96), chH = Math.round(H*0.75);
-  const cx = Math.round((W-cw)/2)+12, cy = 12+40;
+  const G = 74;   // y-axis strip (0.9.79): the numbers no longer sit on the plot
+  const cw = W - G - 2, chH = Math.round(H*0.75);
+  const cx = 12 + G, cy = 12+40;
   if (trC.width!==cw || trC.height!==chH){ trC.width=cw; trC.height=chH; }
   trC.style.left=cx+'px'; trC.style.top=cy+'px';
-  $('trYt').style.top=(cy-2)+'px'; $('trYb').style.top=(cy+chH-22)+'px';
+  for (const [id,y] of [['trYt',cy-4],['trYm',cy+Math.round(chH/2)-13],['trYb',cy+chH-24]]){ const e=$(id); e.style.top=y+'px'; e.style.bottom='auto'; e.style.left='12px'; e.style.width=(G-10)+'px'; e.style.textAlign='right'; }
+  $('trX0').style.left=cx+'px'; $('trX1').style.left=cx+'px'; $('trX1').style.right=(card.clientWidth-cx-cw)+'px'; $('trX2').style.right=(card.clientWidth-cx-cw)+'px';
   const k = S.trendScale, rg = k===6 ? S.fast : S.slow[k];
   $('trWin').textContent = WIN_NAME[k];
   const secs = WIN_SECS[k]<900;
@@ -865,7 +898,8 @@ function renderTrend(){
   let mn=1e9,mx=-1e9; const vals=new Array(360).fill(null), outs=new Array(360).fill(null), phs=new Array(360).fill(0);
   for (let i=0;i<rg.n;i++){ const idx=(start+i)%360; vals[padN+i]=rg.v[idx]; outs[padN+i]=rg.o[idx]; phs[padN+i]=rg.p[idx]; if(rg.v[idx]<mn)mn=rg.v[idx]; if(rg.v[idx]>mx)mx=rg.v[idx]; }
   let range=mx-mn; if(range<20) range=20; const pd=range*0.15; let lo=mn-pd, hi=mx+pd; const st=niceStep((hi-lo)/6); lo=Math.floor(lo/st)*st; hi=Math.ceil(hi/st)*st;
-  $('trYt').textContent=fmtSc(hi,true); $('trYb').textContent=fmtSc(lo,true);
+  if (Math.round((hi-lo)/st)%2) hi+=st;   // an even number of steps, so the middle grid line is a round number too
+  $('trYt').textContent=fmtSc(hi,true); $('trYm').textContent=fmtSc((lo+hi)/2,true); $('trYb').textContent=fmtSc(lo,true);
   const X=i=>(cw-1)*i/359, Y=v=>(chH-1)*(1-(v-lo)/(hi-lo)), Y2=v=>(chH-1)*(1-v/100);
   function line(arr, col, ymap, width){ g.strokeStyle=col; g.lineWidth=width||3; g.lineJoin='round'; g.beginPath(); let up=true; for(let i=0;i<360;i++){ if(arr[i]==null){up=true;continue;} const x=X(i),y=ymap(arr[i]); if(up){g.moveTo(x,y);up=false;} else g.lineTo(x,y);} g.stroke(); }
   if (traceOn(2)){
@@ -926,7 +960,8 @@ function renderHist(){
   function ser(a,col){ g.strokeStyle=col; g.fillStyle=col; g.lineWidth=3; g.beginPath(); let up=true; for(let i=0;i<npts;i++){ if(a[i]==null){up=true;continue;} const x=X(i),y=Y(a[i]); up?g.moveTo(x,y):g.lineTo(x,y); up=false; } g.stroke(); for(let i=0;i<npts;i++){ if(a[i]==null) continue; g.beginPath(); g.arc(X(i),Y(a[i]),dot,0,6.283); g.fill(); } }
   ser(mn,'#8B98A9'); ser(avg,'#22D3EE');
   const t0=p0*PERIOD; $('hx0').textContent = MON[tm(t0).mo-1]+' '+pad2(tm(t0).d); const tmid=t0+hiDays*PERIOD; $('hx1').textContent = MON[tm(tmid).mo-1]+' '+pad2(tm(tmid).d);
-  const em=$('hiEmpty'); if(!plotted){ em.textContent='No readable signal yet'; em.style.display='block'; } else em.style.display='none';
+  const em=$('hiEmpty'); if (clockUnset()){ em.textContent='Clock not set'; em.style.display='block'; $('hx0').textContent=''; $('hx1').textContent=''; }
+  else if(!plotted){ em.textContent='No readable signal yet'; em.style.display='block'; } else em.style.display='none';
   $('hiLeg').innerHTML = '<span style="color:#22D3EE">&#9632;</span> 12 h average &nbsp;&nbsp;&nbsp; <span style="color:#8B98A9">&#9632;</span> lowest 1-min average &nbsp;&nbsp;&nbsp; '+S.hist.length+' / 120 periods stored';
   let s; if (!c) s='This period: no data yet. A point is added every 12 hours (00:00 and 12:00).';
   else if (c.h==null) s='This period ('+(c.min/60).toFixed(1)+' h): no readable sensor signal  |  sine '+c.vpp.toFixed(2)+' V';
@@ -954,7 +989,7 @@ function cfgSay(ok,msg){ S.cfgIo=msg; S.cfgIoOk=ok; S.cfgIoAt=performance.now();
 function cfgExport(){
   if (!S.usb){ cfgSay(false,'No USB stick'); return; }
   const fmt=(v,p)=> p==='b' ? (v?1:0) : p ? (+v).toFixed(p) : Math.round(v);
-  const rows=['# MicroMetrix SCM Model 247 configuration','# GigaView firmware 0.9.76, exported '+dateStr(S.t)+' '+timeStr(S.t,true),'# One setting per line: name = value. Lines starting with # are ignored.',''];
+  const rows=['# MicroMetrix SCM Model 247 configuration','# GigaView firmware 0.9.81, exported '+dateStr(S.t)+' '+timeStr(S.t,true),'# One setting per line: name = value. Lines starting with # are ignored.',''];
   CFG_KEYS.forEach(k=>rows.push(k[0]+' = '+fmt(S[k[1]],k[4])));
   rows.push('','# Calibration of the sensor input and the 4-20 mA outputs. Import applies','# these too; Service > Factory reset restores the built-in values.');
   CAL_KEYS.forEach(k=>rows.push(k[0]+' = '+fmt(S[k[1]],k[2])));
@@ -997,28 +1032,33 @@ function renderFiles(){
   if (S.cfgIo && performance.now()-S.cfgIoAt>=30000) S.cfgIo='';   // a notice, not a standing status (0.9.70)
   const cs=$('fiCfgSt'); cs.textContent=S.cfgIo; cs.style.color=S.cfgIoOk?'#4ADE80':'#FBBF24';
   const paused = !S.usb; const fl=$('fiLog');
-  void paused; fl.textContent='every '+S.logInt+' min  \u203A'; fl.style.color='#4ADE80';
+  const cu=clockUnset();   // still logging, under the wrong date: amber, and say why
+  void paused; fl.textContent='every '+S.logInt+' min'+(cu?' - clock not set':'')+'  \u203A'; fl.style.color=cu?'#FBBF24':'#4ADE80';
   $('fiRows').textContent = S.rowsToday;
   const dayFiles = Object.keys(S.files).filter(k=>S.files[k].kind==='day' && !k.includes('_clean')).length;
   let bytes = 0; for (const k in S.files) if (S.files[k].kind==='day') bytes += S.files[k].rows.length*62;
   const ff=$('fiFile'); ff.textContent = dayFiles+' day'+(dayFiles===1?'':'s')+', '+(bytes>=1048576?(bytes/1048576).toFixed(1)+' MB':Math.round(bytes/1024)+' KB')+' of 7 MB'; ff.style.color='#E6EDF3';
   const fu=$('fiUsb'); fu.textContent=S.usb?'ready':'no drive'; fu.style.color=S.usb?'#4ADE80':'#8B98A9';
   const fx=$('fiLast'); if (S.lastExport){ fx.textContent=S.lastExport; fx.style.color='#22D3EE'; } else { fx.textContent='not yet'; fx.style.color='#8B98A9'; }
-  const st2 = S.usb ? S.exportStatus : 'Insert a FAT32 USB drive to export.';
+  const st2 = (cu && (!S.usb || !S.exportStatus)) ? 'Clock not set: log rows carry the wrong date. Set the date and time in Config.'
+            : S.usb ? S.exportStatus : 'Insert a FAT32 USB drive to export.';
   $('fiStatus').textContent=st2; $('fiExpStatus').textContent=st2;
 }
 function renderService(){
   const cs=calStatus(), st=$('svState');
   if (cs.st==='off'){ st.textContent='Reminder off'; st.style.color='#8B98A9'; }
+  else if (cs.st==='noclock'){ st.textContent='Unknown - clock not set'; st.style.color='#FBBF24'; }
   else if (cs.st==='ok'){ st.textContent='OK - due in '+cs.d+' day'+(cs.d===1?'':'s'); st.style.color='#4ADE80'; }
   else { st.textContent = cs.d===0?'DUE today':'OVERDUE '+cs.d+' day'+(cs.d===1?'':'s'); st.style.color='#F87171'; }
   $('svLast').textContent = dateStr(S.calLast);
-  $('svDrive').textContent = (S.relayLow?'Active low':'Active high')+'  \u203A';
-  $('svInt').textContent = (S.calInt===0?'Off':S.calInt+' days  (next '+dateStr(S.calLast+S.calInt*86400)+')')+'  \u203A';
+  $('svDrive').textContent = (S.relayLow?'Active low':'Active high');
+  $('svInt').textContent = (S.calInt===0?'Off':S.calInt+' days  (next '+dateStr(S.calLast+S.calInt*86400)+')');
   const un=unlocked();
   document.querySelectorAll('#service .btn.g').forEach(b=>b.classList.toggle('off',!un));
   const ub=$('svUnlock'); ub.innerHTML = un?'&#10005;&nbsp; Lock':'&#9673;&nbsp; Unlock'; ub.style.background=un?'#1B2635':'#22D3EE'; ub.style.color=un?'#E6EDF3':'#0B0F14';
-  $('svPid').textContent='PID: '+(S.featPid?'On':'Off'); $('svClean').textContent='Clean: '+(S.featClean?'On':'Off');
+  $('svCard').style.display=un?'none':''; $('svList').style.display=un?'flex':'none';   // locked: the status lines. unlocked: the list (0.9.80)
+  $('svIntItem').textContent='Calibration interval: '+(S.calInt===0?'off':S.calInt+' days'); $('svDriveItem').textContent='Relay drive: '+(S.relayLow?'active low':'active high');
+  $('svPid').textContent='PID feature: '+(S.featPid?'on':'off'); $('svClean').textContent='Cleaning feature: '+(S.featClean?'on':'off');
   let m; if (un){ const r=Math.max(0,Math.round((S.unlockedUntil-Date.now())/1000)); m='Unlocked - locks in '+Math.floor(r/60)+':'+pad2(r%60)+(S.svcStatus?'   |   '+S.svcStatus:''); }
   else if (S.svcStatus) m=S.svcStatus; else if (cs.st==='due') m='Calibration is due. Contact your service provider. The instrument keeps working normally.'; else m='Locked. The service PIN is needed to make changes.';
   $('svMsg').textContent=m;
@@ -1039,10 +1079,10 @@ const ICONS = {
   book:'M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm0 18H6V4h2v7l2.5-1.5L13 11V4h5z'
 };
 const GROUPS = [
-  {name:'Sensor & alarms', icon:'bell', rows:[ {n:'Low alarm', f:'alarmLow'}, {n:'High alarm', f:'alarmHigh'}, {n:'Signal Health limit', f:'hlimit'}, {n:'Averaging (samples)', f:'avg'}, {n:'Start-up settle time', f:'startupMin'}, {n:'Input @ 4 mA  (-1000 mV)', f:'calVmin'}, {n:'Input @ 20 mA (+1000 mV)', f:'calVmax'} ]},
+  {name:'Sensor & alarms', icon:'bell', rows:[ {n:'Low alarm', f:'alarmLow'}, {n:'High alarm', f:'alarmHigh'}, {n:'Signal Health limit', f:'hlimit'}, {n:'Smoothing', f:'avg'}, {n:'Start-up settle time', f:'startupMin'} ]},
   {name:'Dosing (PID)', icon:'drop', feat:'pid', rows:[ {n:'Setpoint', f:'sp'}, {n:'Controller action', t:'dir'}, {n:'Manual dose output', f:'manout'}, {n:'Gain', f:'kp'}, {n:'Integral time', f:'ti'}, {n:'Output minimum', f:'outMin'}, {n:'Output maximum', f:'outMax'}, {n:'Mode at power-up', t:'pwrup'}, {n:'Power-up manual output', f:'pwrupOut', vis:()=>S.pwrup===0} ]},
-  {name:'Cleaning', icon:'refresh', feat:'clean', rows:[ {n:'Interval (0 = off)', f:'cleanIntHr'}, {n:'Flush time', f:'flushS'}, {n:'Recover time', f:'recovS'} ]},
-  {name:'Inputs & outputs', icon:'io', rows:[ {n:'Digital input 1', t:'di1'}, {n:'Input 1 active when', t:'di1pol', vis:()=>S.di1Func!==0}, {n:'Digital input 2', t:'di2'}, {n:'Input 2 active when', t:'di2pol', vis:()=>S.di2Func!==0}, {n:'Diagnostic relay', t:'frelay'}, {n:'Alarm relays', t:'arelay'}, {n:'Reading output module', t:'rtmod'}, {n:'Ethernet', t:'net'}, {n:'Reading out @ 4 mA', f:'dac4'}, {n:'Reading out @ 20 mA', f:'dac20'}, {n:'Dose out @ 4 mA', f:'dose4'}, {n:'Dose out @ 20 mA', f:'dose20'} ]},
+  {name:'Cleaning', icon:'refresh', feat:'clean', rows:[ {n:'Clean every (0 = off)', f:'cleanIntHr'}, {n:'Flush time', f:'flushS'}, {n:'Recover time', f:'recovS'} ]},
+  {name:'Inputs & outputs', icon:'io', rows:[ {n:'Digital input 1', t:'di1'}, {n:'Input 1 active when', t:'di1pol', vis:()=>S.di1Func!==0}, {n:'Digital input 2', t:'di2'}, {n:'Input 2 active when', t:'di2pol', vis:()=>S.di2Func!==0}, {n:'Diagnostic relay', t:'frelay'}, {n:'Alarm relays', t:'arelay'}, {n:'Reading output module', t:'rtmod'}, {n:'Ethernet', t:'net'} ]},
   {name:'Display & clock', icon:'display', rows:[ {n:'Main readout', t:'mode'}, {n:'Display range', t:'range'}, {n:'Brightness', t:'bright'}, {n:'Date', f:'date'}, {n:'Time', f:'time'} ]},
   {name:'Service', icon:'wrench', screen:'service', rows:[]},
   {name:'Wiring', icon:'bolt', rows:[
@@ -1070,13 +1110,13 @@ const GROUPS = [
 const FIELD = {
   alarmLow:{title:'Low alarm', hint:()=>fmtSc(-1000,false)+' to '+fmtSc(1000,true), get:()=>fmtSc(S.alarmLow,true), set:v=>{S.alarmLow=clamp(v*S.dispDiv,-1000,1000);}},
   alarmHigh:{title:'High alarm', hint:()=>fmtSc(-1000,false)+' to '+fmtSc(1000,true), get:()=>fmtSc(S.alarmHigh,true), set:v=>{S.alarmHigh=clamp(v*S.dispDiv,-1000,1000);}},
-  avg:{title:'Averaging (samples)', hint:'1 - 1000', get:()=>S.avg, set:v=>{S.avg=clamp(Math.round(v),1,1000);}},
+  avg:{title:'Smoothing', hint:'1 - 1000 readings averaged (more = steadier, slower)', get:()=>S.avg, set:v=>{S.avg=clamp(Math.round(v),1,1000);}},
   startupMin:{title:'Start-up settle time, min', hint:'0 - 180  (0 = off). Alarms off and controller held after power-up and after flow returns', get:()=>S.startupMin>0?S.startupMin+' min':'Off', set:v=>{S.startupMin=clamp(Math.round(v),0,180); if(S.startupHold||S.startupMin===0){S.startupUntil=S.t+S.startupMin*60; S.startupHold=S.startupMin>0;}}},
-  calVmin:{title:'Input @ 4 mA  (-1000 mV)', hint:'volts at the A0 pin (0 - 3.3)', get:()=>S.calVmin.toFixed(3), set:v=>{S.calVmin=clamp(v,0,3.3);}},
-  calVmax:{title:'Input @ 20 mA  (+1000 mV)', hint:'volts at the A0 pin (0 - 3.3)', get:()=>S.calVmax.toFixed(3), set:v=>{S.calVmax=clamp(v,0,3.3);}},
-  dac4:{title:'Reading out @ 4 mA', hint:'DAC counts 0 - 4095 (meter on the reading loop)', get:()=>S.dac4, set:v=>{S.dac4=clamp(Math.round(v),0,4095);}, live:v=>'Loop meter: '+(4+16*clamp(v,0,4095)/4095*1.0).toFixed(2)+' mA (simulated)'},
-  dac20:{title:'Reading out @ 20 mA', hint:'DAC counts 0 - 4095 (meter on the reading loop)', get:()=>S.dac20, set:v=>{S.dac20=clamp(Math.round(v),0,4095);}},
-  cleanIntHr:{title:'Clean interval, hours', hint:'0 - 168  (0 = auto-clean off)', get:()=>S.cleanIntHr>0?S.cleanIntHr.toFixed(2)+' hr':'Off', set:v=>{S.cleanIntHr=clamp(v,0,168);}},
+  calVmin:{title:'Sensor input at 4 mA', hint:'volts the board reads at 4 mA = -1000 mV (0 - 3.3)', get:()=>S.calVmin.toFixed(3), set:v=>{S.calVmin=clamp(v,0,3.3);}},
+  calVmax:{title:'Sensor input at 20 mA', hint:'volts the board reads at 20 mA = +1000 mV (0 - 3.3)', get:()=>S.calVmax.toFixed(3), set:v=>{S.calVmax=clamp(v,0,3.3);}},
+  dac4:{title:'Reading output, 4 mA point', hint:'DAC counts 0 - 4095 (meter on the reading loop)', get:()=>S.dac4, set:v=>{S.dac4=clamp(Math.round(v),0,4095);}, live:v=>'Loop meter: '+(4+16*clamp(v,0,4095)/4095*1.0).toFixed(2)+' mA (simulated)'},
+  dac20:{title:'Reading output, 20 mA point', hint:'DAC counts 0 - 4095 (meter on the reading loop)', get:()=>S.dac20, set:v=>{S.dac20=clamp(Math.round(v),0,4095);}},
+  cleanIntHr:{title:'Clean every, minutes', hint:'0 - 10080  (0 = auto-clean off; 120 = every 2 hours)', pre:()=>String(Math.round(S.cleanIntHr*60)), get:()=>{ const m=Math.round(S.cleanIntHr*60); return m<=0?'Off':m<60?m+' min':m%60===0?(m/60)+' h':Math.floor(m/60)+' h '+(m%60)+' min'; }, set:v=>{S.cleanIntHr=clamp(v,0,10080)/60;}},   // minutes since 0.9.81, stored in hours
   flushS:{title:'Clean flush time, s', hint:'1 - 600', get:()=>S.flushS+' s', set:v=>{S.flushS=clamp(Math.round(v),1,600);}},
   recovS:{title:'Clean recover time, s', hint:'0 - 600', get:()=>S.recovS+' s', set:v=>{S.recovS=clamp(Math.round(v),0,600);}},
   sp:{title:'PID setpoint', hint:()=>fmtSc(-1000,false)+' to '+fmtSc(1000,true), get:()=>fmtSc(S.sp,true)+unit(), set:v=>{S.sp=clamp(v*S.dispDiv,-1000,1000);}},
@@ -1087,12 +1127,12 @@ const FIELD = {
   outMax:{title:'PID output max (%)', hint:'0 - 100, above min', get:()=>S.outMax.toFixed(1)+' %', set:v=>{S.outMax=clamp(v,S.outMin+1,100);}},
   manout:{title:'Manual dose output (%)', hint:'sets the pump in MANUAL mode', get:()=>S.out.toFixed(1)+' %', set:v=>{ if(!S.pidAuto) S.out=clamp(v,S.outMin,S.outMax); }},
   tomanual:{title:()=>S.pidAuto?'Switch to MANUAL':'Dose output (MANUAL)', hint:()=>S.pidAuto?'dose output % to hold from now on (Cancel keeps AUTO)':'Enter sets the pump output.  AUTO hands over to the controller.', pre:()=>S.out.toFixed(1), set:v=>{ S.pidAuto=false; S.out=clamp(v,S.outMin,S.outMax); }},
-  dose4:{title:'Dose out @ 4 mA', hint:'DAC counts 0 - 65535 (meter on the pump loop)', get:()=>S.dose4, set:v=>{S.dose4=clamp(Math.round(v),0,65535);}},
-  dose20:{title:'Dose out @ 20 mA', hint:'DAC counts 0 - 65535 (meter on the pump loop)', get:()=>S.dose20, set:v=>{S.dose20=clamp(Math.round(v),0,65535);}},
+  dose4:{title:'Pump output, 4 mA point', hint:'DAC counts 0 - 65535 (meter on the pump loop)', get:()=>S.dose4, set:v=>{S.dose4=clamp(Math.round(v),0,65535);}},
+  dose20:{title:'Pump output, 20 mA point', hint:'DAC counts 0 - 65535 (meter on the pump loop)', get:()=>S.dose20, set:v=>{S.dose20=clamp(Math.round(v),0,65535);}},
   hlimit:{title:'Signal Health limit', hint:'% (0 = off). A minute below it trips the diagnostic relay', get:()=>S.healthLimit?S.healthLimit+' %':'Off', set:v=>{S.healthLimit=clamp(Math.round(v),0,100); if(!S.healthLimit) S.healthAlarm=false;}},
   logInt:{title:'Log interval, minutes', hint:'1 - 1440, on the clock (15 = :00, :15, :30, :45)', get:()=>S.logInt+' min', set:v=>{S.logInt=clamp(Math.round(v),1,1440);}},
-  date:{title:'Set date', hint:'YYYYMMDD, e.g. 20260902', get:()=>dateStr(S.t), pre:()=>'', set:v=>{ const s=String(Math.round(v)); if(s.length!==8) return; const x=tm(S.t); const d=new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8),x.h,x.mi,x.s); if(!isNaN(d)) S.t=Math.floor(d.getTime()/1000); }},
-  time:{title:'Set time (24h)', hint:'HHMM, e.g. 1435', get:()=>timeStr(S.t,true), pre:()=>'', set:v=>{ const n=Math.round(v); if(n<0||n>2359||n%100>59) return; const x=tm(S.t); const d=new Date(x.y,x.mo-1,x.d,Math.floor(n/100),n%100,0); S.t=Math.floor(d.getTime()/1000); }},
+  date:{title:'Set date', hint:'YYYYMMDD, e.g. 20260902', get:()=>dateStr(S.t), pre:()=>'', set:v=>{ const s=String(Math.round(v)); if(s.length!==8) return; const x=tm(S.t); const d=new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8),x.h,x.mi,x.s); if(!isNaN(d)) setClock(Math.floor(d.getTime()/1000)); }},
+  time:{title:'Set time (24h)', hint:'HHMM, e.g. 1435', get:()=>timeStr(S.t,true)+(clockUnset()?'  (not set)':S.rtcRestores?'  (check the clock\'s coin cell)':''), pre:()=>'', set:v=>{ const n=Math.round(v); if(n<0||n>2359||n%100>59) return; const x=tm(S.t); const d=new Date(x.y,x.mo-1,x.d,Math.floor(n/100),n%100,0); setClock(Math.floor(d.getTime()/1000)); }},
   pin:{title:'Service PIN', hint:'Enter the service PIN to unlock', mask:true, pre:()=>'', set:null},
   newpin:{title:'New service PIN', hint:'4 to 6 digits', mask:true, pre:()=>'', set:null},
   calInt:{title:'Calibration interval', hint:'days (90 = 3 months, 180 = 6 months, 0 = off)', pre:()=>S.calInt, set:v=>{S.calInt=clamp(Math.round(v),0,730);}},
@@ -1106,14 +1146,18 @@ function buildMenu(){
     r.onclick=()=>{ if (G.screen){ show(G.screen); return; } if (G.help){ $('help').classList.add('on'); return; } S.cfgGroup=i; renderConfig(); $('rows').scrollTop=0; };
     m.appendChild(r);
   });
-  const fw=document.createElement('div'); fw.className='crow2 ro'; fw.innerHTML='<span class="n">Firmware</span><span class="v" style="color:#8B98A9">v0.9.76</span>'; m.appendChild(fw);
+  const fw=document.createElement('div'); fw.className='crow2 ro'; fw.innerHTML='<span class="n">Firmware</span><span class="v" style="color:#8B98A9">v0.9.81</span>'; m.appendChild(fw);
 }
+// Calibration (0.9.80): the six numbers that tie the unit to its wiring, in one list behind the service PIN. Not on the Config menu: Service opens it.
+GROUPS.push({name:'Calibration', icon:'wrench', hidden:true, rows:[ {n:'Sensor input at 4 mA', f:'calVmin', cal:1}, {n:'Sensor input at 20 mA', f:'calVmax', cal:1}, {n:'Reading output, 4 mA point', f:'dac4', cal:1},
+  {n:'Reading output, 20 mA point', f:'dac20', cal:1}, {n:'Pump output, 4 mA point', f:'dose4', cal:1}, {n:'Pump output, 20 mA point', f:'dose20', cal:1} ]});
+const CAL_GROUP = GROUPS.length-1;
 function groupVisible(i){ const G=GROUPS[i]; return !(G.feat==='pid'&&!S.featPid) && !(G.feat==='clean'&&!S.featClean); }
 function renderConfig(){
   if (S.cfgGroup>=0 && !groupVisible(S.cfgGroup)) S.cfgGroup=-1;
   const home = S.cfgGroup<0;
   $('cfgMenu').style.display=home?'flex':'none'; $('cfgStrip').style.display=home?'none':'flex'; $('rows').style.display=home?'none':'flex';
-  document.querySelectorAll('#cfgMenu .mrow').forEach(r=>{ r.style.display=groupVisible(+r.dataset.i)?'flex':'none'; });
+  document.querySelectorAll('#cfgMenu .mrow').forEach(r=>{ r.style.display=(groupVisible(+r.dataset.i) && !GROUPS[+r.dataset.i].hidden)?'flex':'none'; });
   if (home) return;
   const G=GROUPS[S.cfgGroup]; $('cfgTitle').textContent=G.name;
   const box=$('rows'); const keep=box.scrollTop; box.innerHTML='';
@@ -1121,7 +1165,7 @@ function renderConfig(){
     const d=document.createElement('div'); d.className='crow2'; const n=document.createElement('span'); n.className='n'; n.textContent=r.n; d.appendChild(n);
     const v=document.createElement('span'); v.className='v';
     if (r.w){ d.classList.add('ro'); n.style.color='#22D3EE'; v.style.cssText='color:#E6EDF3;font-size:20px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25;position:absolute;left:150px;right:12px;top:7px'; v.innerHTML=r.w[0]+'<br><span style="color:#8B98A9">'+r.w[1]+'</span>'; }
-    else if (r.f){ v.textContent=FIELD[r.f].get(); d.onclick=()=>openEditor(r.f); }
+    else if (r.f){ v.textContent=FIELD[r.f].get(); d.onclick=()=>{ if (r.cal){ if (!unlocked()){ show('service'); return; } touch(); } openEditor(r.f); }; }   // calibration rows need the PIN (0.9.80)
     else switch(r.t){
       case 'rtmod': d.classList.add('ro'); v.textContent='GP8630N @ 0x5C'; v.style.color='#8B98A9'; break;
       case 'net': d.classList.add('ro'); v.textContent='192.168.50.2  connected'; v.style.color='#4ADE80'; break;   // 0.9.74: the demo unit has the shield and a master
@@ -1184,16 +1228,21 @@ $('cfYes').onclick=()=>{ $('confirm').classList.remove('on'); const a=cfAction; 
 // ------------------------------------------------------------------ navigation + events
 function show(s){
   $('hist').classList.remove('on');
-  if (S.screen==='service' && s!=='service') lock();
+  // 0.9.80: one exception - Service opening its Calibration list (a Config group). The unlock then lasts until Config is left for anything but Service.
+  if (S.screen==='service' && s!=='service' && !S.calOpen) lock();
+  if (S.screen==='config' && s!=='config' && S.calOpen){ S.calOpen=false; if (s!=='service') lock(); }
   if (s==='config' && S.screen!=='config'){ S.cfgGroup=-1; $('cfgMenu').scrollTop=0; }   // always arrive at the menu
   if (s==='files' && S.screen!=='files') S.fiPage=0;
   if (S.screen==='files' && s!=='files') S.cfgIo='';   // a result is not kept for the next visit (0.9.70)
   S.screen=s;
   document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on', e.id===s));
-  document.querySelectorAll('#nav .it').forEach(e=>e.classList.toggle('on', e.dataset.s===s));
+  document.querySelectorAll('#nav .it').forEach(e=>e.classList.toggle('on', e.dataset.s===(s==='service'?'config':s)));   // Service lives under Config
   renderAll();
 }
+function menu(open){ $('nav').classList.toggle('open',open); $('navBack').classList.toggle('open',open); }
+$('menuBtn').onclick=()=>menu(true); $('navBack').onclick=()=>menu(false); $('navHead').onclick=()=>menu(false);
 document.querySelectorAll('#nav .it').forEach(e=>e.onclick=()=>{
+  menu(false);
   // the rail item of the current screen is its Back (Config group -> menu, Data logging -> Files menu)
   if (e.dataset.s===S.screen){ if (S.screen==='config'){ S.cfgGroup=-1; renderConfig(); } if (S.screen==='files'){ S.fiPage=0; renderFiles(); } return; }
   show(e.dataset.s); });
@@ -1209,14 +1258,16 @@ $('histX').onclick=()=>$('hist').classList.remove('on');
 $('helpX').onclick=()=>$('help').classList.remove('on');
 document.querySelectorAll('#hist .hh .btn[data-d]').forEach(b=>b.onclick=()=>{ hiDays=+b.dataset.d; renderHist(); });
 $('fiExpOpen').onclick=()=>{S.fiPage=2;renderFiles();};
-$('cfgBack').onclick=()=>{S.cfgGroup=-1;renderConfig();};
+$('cfgBack').onclick=()=>{ if (S.cfgGroup===CAL_GROUP){ show('service'); return; } S.cfgGroup=-1;renderConfig();};   // Back from Calibration returns to Service
 $('fiLogRow').onclick=()=>openEditor('logInt');
 $('fiBack').onclick=()=>{S.fiPage=S.fiPage===2?1:0;renderFiles();};
 $('caldue').onclick=()=>show('service');
 $('svUnlock').onclick=()=>{ if(unlocked()){ lock(); renderService(); } else openEditor('pin'); };
 $('svBack').onclick=()=>show('config');
-$('svMark').onclick=()=>{ if(!unlocked()) return; touch(); confirm('Mark calibrated?', S.calInt?'Records today as the last calibration. The next reminder falls due in '+S.calInt+' days.':'Records today as the last calibration. The reminder is currently off.', ()=>{ S.calLast=S.t; S.svcStatus='Calibration recorded'; },'Mark'); };
+$('svMark').onclick=()=>{ if(!unlocked()) return; touch(); confirm('Mark calibrated?', S.calInt?'Records today as the last calibration. The next reminder falls due in '+S.calInt+' days.':'Records today as the last calibration. The reminder is currently off.', ()=>{ if (clockUnset()){ S.svcStatus='Set the clock first (Config > Clock)'; return; } S.calLast=S.t; S.svcStatus='Calibration recorded'; },'Mark'); };
 $('svIntRow').onclick=()=>{ if(!unlocked()) return; touch(); openEditor('calInt'); };
+$('svIntItem').onclick=()=>$('svIntRow').onclick(); $('svDriveItem').onclick=()=>$('svDriveRow').onclick();
+$('svCalItem').onclick=()=>{ if(!unlocked()) return; touch(); S.calOpen=true; show('config'); S.cfgGroup=CAL_GROUP; renderConfig(); };
 $('svDriveRow').onclick=()=>{ if(!unlocked()) return; touch(); S.relayLow=!S.relayLow; renderService(); };
 $('svZero').onclick=()=>{ if(!unlocked()) return; touch(); confirm('Clear zero?','Relative readings will equal the Absolute reading again. The present zero offset is '+S.zero.toFixed(1)+' mV.',()=>{ S.zero=0; S.svcStatus='Zero offset cleared - Relative now equals Absolute'; },'Clear',true); };
 $('svPin').onclick=()=>{ if(!unlocked()) return; touch(); openEditor('newpin'); };
@@ -1237,6 +1288,10 @@ document.querySelectorAll('.sc').forEach(b=>b.onclick=()=>{
     case 'dac': S.doseReady = v==='on'; break;
     case 'flow': S.flowSwitch = v==='on'; break;
     case 'usb': S.usb = v==='in'; S.exportStatus = S.usb?'USB connected':'USB removed'; break;
+    // lost: what a clock chip with no backup cell shows after a power-off. dip (0.9.78): the chip restarts while the unit runs;
+    // the unit still knows the time, writes it back and counts it - nothing changes on screen but the note in Config > Time.
+    case 'clock': if (v==='dip'){ if (!clockUnset()){ S.rtcRestores=(S.rtcRestores||0)+1; toast('Clock chip restarted - time restored'); } }
+                  else { setClock(v==='lost' ? Math.floor(new Date(2000,0,1,0,0,0).getTime()/1000) : Math.floor(Date.now()/1000)); if (v==='set') S.rtcRestores=0; } break;
     case 'speed': S.speed=+v; break;
   }
   renderAll();
@@ -1276,7 +1331,7 @@ function boot(){
   for (let i=0;i<86400;i++){ if (i%1800===0) S.dist += (Math.random()-0.5)*60; stepSecond(true); }
   S.pidAuto=false;  // boots MANUAL, as the real unit does
   hiDays=7; S.screen='scm'; edField=null; $('editor').classList.remove('on'); $('confirm').classList.remove('on'); $('hist').classList.remove('on');
-  document.querySelectorAll('.sc').forEach(b=>b.classList.toggle('on',['normal','healthy','on','in','1'].includes(b.dataset.v) && b.dataset.g!=='flow' || (b.dataset.g==='flow' && b.dataset.v==='on')));
+  document.querySelectorAll('.sc').forEach(b=>b.classList.toggle('on',['normal','healthy','on','in','1','set'].includes(b.dataset.v) && b.dataset.g!=='flow' || (b.dataset.g==='flow' && b.dataset.v==='on')));
   applyBright(); renderUsb(); show(BOOT_SCREEN);
   if (BOOT_SCREEN==='config' && Q.get('group')!==null){ S.cfgGroup=+Q.get('group'); renderConfig(); }
   if (BOOT_SCREEN==='files' && Q.get('log')){ S.fiPage=Math.min(2, +Q.get('log')); renderFiles(); }   // 1 = Data logging, 2 = Export data
