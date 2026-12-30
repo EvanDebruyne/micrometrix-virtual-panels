@@ -122,12 +122,31 @@ html.bare .bezel{border-radius:0;box-shadow:none}
 #scm .crow{height:56px;display:flex;gap:10px}
 #scm .crow>*{flex:1;height:100%;font-size:32px;font-weight:500}
 /* trend */
-#trend{gap:10px}
+/* Trend, 0.9.89: a slim read-out strip (a card with Now / Min / Max, then the Scale and Window buttons), the plot
+   with both scales labelled, limit lines, a clean-cycle strip and a reading cursor, the legend under it. */
+#trend{gap:6px}
+#trend .trhd{height:56px;flex:none;display:flex;align-items:stretch;gap:6px}
+#trend .trstats{flex:1;display:flex;align-items:center;gap:18px;padding:0 16px;background:#141C26;border:1px solid #3A4656;border-radius:12px}
+#trend .trv{display:flex;flex-direction:column;justify-content:center;min-width:92px}
+#trend .trv.now{min-width:150px}
+#trend .cap{font-size:14px;line-height:16px;letter-spacing:1px;color:#8B98A9;white-space:nowrap}
+#trend .val{font-size:28px;line-height:30px;font-weight:500;color:#E6EDF3;font-variant-numeric:tabular-nums;white-space:nowrap}
+#trend .trv.now .val{color:#22D3EE}
+#trend .un{font-size:20px;color:#8B98A9;font-weight:400;margin-left:6px}
+#trend .trb{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;background:#1B2635;cursor:pointer;flex:none}
+#trend .trb:active{background:#131b26}
+#trend .trb .val{color:#22D3EE}
+#trend .trb.ar{width:50px}
+#trend .trb.ar svg{width:26px;height:26px;fill:none;stroke:#E6EDF3;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#trend .trb.ar.off svg{stroke:#3A4656}
+#bScale{width:112px}
+#bWin{width:92px}
+#trend .trplot{flex:1;min-height:0;position:relative}
+#trC{left:0;top:0;width:100%;height:100%;touch-action:none}
 .tiles{height:84px;display:flex;gap:10px}
 .tiles .vbtn{flex:1;height:100%}
-#trend .tcard{flex:1;position:relative;padding:12px}
-#chips{position:absolute;left:12px;right:12px;top:12px;height:36px;display:flex;justify-content:center;gap:12px}
-.chipb{height:36px;border-radius:18px;border:2px solid #3A4656;padding:0 16px;display:flex;align-items:center;font-size:20px;color:#3A4656;cursor:pointer;white-space:nowrap;background:transparent}
+#chips{height:32px;flex:none;display:flex;justify-content:center;gap:10px}
+.chipb{height:32px;border-radius:16px;border:2px solid #3A4656;padding:0 14px;display:flex;align-items:center;font-size:20px;color:#3A4656;cursor:pointer;white-space:nowrap;background:transparent}
 .chipb.on{background:#1B2635;color:#E6EDF3}
 .chipb .sw{display:inline-block;width:14px;height:14px;background:#3A4656;margin-right:8px;border-radius:2px}
 .chipb.on .sw{background:var(--sw)}
@@ -236,7 +255,7 @@ html.bare .bezel{border-radius:0;box-shadow:none}
 <div class="wrap">
   <div class="head">
     <h1>SCM Model 247 &mdash; virtual panel</h1>
-    <div class="sub">Interactive simulation of the touchscreen, built from firmware v0.9.88. Tap the screen as you would the real one. No hardware, nothing is written anywhere.</div>
+    <div class="sub">Interactive simulation of the touchscreen, built from firmware v0.9.89. Tap the screen as you would the real one. No hardware, nothing is written anywhere.</div>
   </div>
 
   <div class="grid">
@@ -286,26 +305,25 @@ html.bare .bezel{border-radius:0;box-shadow:none}
 
               <!-- TREND -->
               <div class="scr" id="trend">
-                <div class="tiles">
-                  <div class="tile"><div class="cap">Current</div><div class="val" id="trCur">--</div></div>
-                  <div class="tile"><div class="cap">Min</div><div class="val" id="trMin">--</div></div>
-                  <div class="tile"><div class="cap">Max</div><div class="val" id="trMax">--</div></div>
-                  <div class="vbtn" id="bWin"><div class="cap">Window</div><div class="val c-accent" id="trWin">1 h</div></div>
-                </div>
-                <div class="card tcard">
-                  <div id="chips">
-                    <div class="chipb on" data-i="0" style="--sw:#22D3EE;border-color:#22D3EE"><span class="sw"></span>SC mV</div>
-                    <div class="chipb on" data-i="1" style="--sw:#FBBF24;border-color:#FBBF24;min-width:176px"><span class="sw"></span><span id="chipPid">PID 0.0 %</span></div>
-                    <div class="chipb on" data-i="2" style="--sw:#F87171;border-color:#F87171"><span class="sw"></span>Flush&nbsp;&nbsp;&nbsp;<span class="sw" style="--sw:#4ADE80"></span>Recover</div>
+                <div class="trhd">
+                  <div class="trstats">
+                    <div class="trv now"><div class="cap">NOW</div><div class="val"><span id="trCur">--</span><span class="un" id="trUn">mV</span></div></div>
+                    <div class="trv"><div class="cap">MIN</div><div class="val" id="trMin">--</div></div>
+                    <div class="trv"><div class="cap">MAX</div><div class="val" id="trMax">--</div></div>
                   </div>
-                  <canvas id="trC" width="638" height="0"></canvas>
-                  <div class="axl" id="trYt" style="left:14px;top:50px">+100</div>
-                  <div class="axl" id="trYm" style="left:14px;top:150px"></div>
-                  <div class="axl" id="trYb" style="left:14px;bottom:48px">-100</div>
-                  <div class="axx" id="trX0" style="left:14px;bottom:16px"></div>
-                  <div class="axx" id="trX1" style="left:0;right:0;text-align:center;bottom:16px"></div>
-                  <div class="axx" id="trX2" style="right:14px;bottom:16px">now</div>
+                  <div class="trb" id="bScale" title="Scale: Auto fits the reading, Limits always shows both alarm limits"><div class="cap">SCALE</div><div class="val" id="trScale">Auto</div></div>
+                  <div class="trb ar" id="bWinL" title="Shorter window"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></div>
+                  <div class="trb" id="bWin" title="Window"><div class="cap">WINDOW</div><div class="val" id="trWin">1 h</div></div>
+                  <div class="trb ar" id="bWinR" title="Longer window"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+                </div>
+                <div class="trplot">
+                  <canvas id="trC" width="10" height="10"></canvas>
                   <div class="empty" id="trEmpty" style="display:none">Collecting data...</div>
+                </div>
+                <div id="chips">
+                  <div class="chipb on" data-i="0" style="--sw:#22D3EE;border-color:#22D3EE"><span class="sw"></span>SC mV</div>
+                  <div class="chipb on" data-i="1" style="--sw:#FBBF24;border-color:#FBBF24;min-width:168px"><span class="sw"></span><span id="chipPid">PID 0.0 %</span></div>
+                  <div class="chipb on" data-i="2" style="--sw:#F87171;border-color:#F87171"><span class="sw"></span>Flush&nbsp;&nbsp;&nbsp;<span class="sw" style="--sw:#4ADE80"></span>Recover</div>
                 </div>
               </div>
 
@@ -871,50 +889,114 @@ function renderScm(){
 }
 
 // ------------------------------------------------------------------ trend chart (ui_trend_chart_push)
+// 0.9.89. Drawn the way the firmware builds it: a transparent lv_chart (grid + five series) over a dark panel, with
+// the zero and limit lines under it and the name tags, markers and cursor on top. Same pixel numbers as ui.cpp (TR_*).
 function niceStep(x){ if (x<=0) return 1; const e=Math.pow(10,Math.floor(Math.log10(x))), f=x/e; return (f<=1?1:f<=2?2:f<=5?5:10)*e; }
+// The left scale: round numbers only, a line at every number, and an even count of steps (4 or 6) so the
+// middle line is a round number and the 50 % of the right scale sits on it.
+function trAxis(a,b){ let st=niceStep((b-a)/6); for(;;){ let lo=Math.floor(a/st+1e-9)*st, hi=Math.ceil(b/st-1e-9)*st, n=Math.round((hi-lo)/st);
+  if (n%2){ if ((a-lo)<(hi-b)) lo-=st; else hi+=st; n++; } if (n<=6) return {lo,hi,st,n}; st=niceStep(st*1.01); } }
+// The time scale, per window [index as WIN_NAME]: how many steps, how long each is, the unit. Fixed lines, round numbers.
+const TR_XDIV = [[5,3,'min'],[6,5,'min'],[6,10,'min'],[4,1,'h'],[6,2,'h'],[6,4,'h'],[6,10,'s']];
 const trC=$('trC');
+let trCurI=null, trCurAt=0;   // reading cursor: which of the 360 samples, and when the plot was last touched (it goes away after 6 s)
 function traceOn(i){ if (i===1 && !S.featPid) return false; if (i===2 && !S.featClean) return false; return (S.traces>>i)&1; }
+let trAx={lo:-100,hi:100,st:50,n:4};   // the left scale as last set (kept while a window is still collecting)
 function renderTrend(){
-  const card = trC.parentElement; const W = card.clientWidth - 24, H = card.clientHeight - 24;
-  const G = 74;   // y-axis strip (0.9.79): the numbers no longer sit on the plot
-  const cw = W - G - 2, chH = Math.round(H*0.75);
-  const cx = 12 + G, cy = 12+40;
-  if (trC.width!==cw || trC.height!==chH){ trC.width=cw; trC.height=chH; }
-  trC.style.left=cx+'px'; trC.style.top=cy+'px';
-  for (const [id,y] of [['trYt',cy-4],['trYm',cy+Math.round(chH/2)-13],['trYb',cy+chH-24]]){ const e=$(id); e.style.top=y+'px'; e.style.bottom='auto'; e.style.left='12px'; e.style.width=(G-10)+'px'; e.style.textAlign='right'; }
-  $('trX0').style.left=cx+'px'; $('trX1').style.left=cx+'px'; $('trX1').style.right=(card.clientWidth-cx-cw)+'px'; $('trX2').style.right=(card.clientWidth-cx-cw)+'px';
-  const k = S.trendScale, rg = k===6 ? S.fast : S.slow[k];
-  $('trWin').textContent = WIN_NAME[k];
-  const secs = WIN_SECS[k]<900;
-  $('trX0').textContent = timeStr(S.t-WIN_SECS[k],secs); $('trX1').textContent = timeStr(S.t-WIN_SECS[k]/2,secs); $('trX2').textContent = timeStr(S.t,secs);
+  const box=trC.parentElement, W=box.clientWidth, H=box.clientHeight;
+  const k=S.trendScale, rg = k===6 ? S.fast : S.slow[k], oi=ORDER.indexOf(k);
+  $('trWin').textContent = WIN_NAME[k]; $('bWinL').classList.toggle('off',oi===0); $('bWinR').classList.toggle('off',oi===ORDER.length-1);
+  $('trScale').textContent = S.trScaleLimits ? 'Limits' : 'Auto'; $('trUn').textContent = unit().trim();
   document.querySelectorAll('#chips .chipb').forEach(ch=>{ const i=+ch.dataset.i; ch.style.display = (i===1&&!S.featPid)||(i===2&&!S.featClean)?'none':'flex'; ch.classList.toggle('on', !!traceOn(i)); if(!traceOn(i)) ch.style.borderColor='#3A4656'; else ch.style.borderColor=['#22D3EE','#FBBF24','#F87171'][i]; });
   $('chipPid').textContent = 'PID '+S.out.toFixed(1)+' %';
-  const g = trC.getContext('2d'); g.clearRect(0,0,cw,chH);
-  // grid: 3 horizontal, 6 vertical (edges included), like lv_chart_set_div_line_count(3,6)
-  g.strokeStyle='#3A4656'; g.lineWidth=1;
-  for (let i=0;i<3;i++){ const y=Math.round(chH*i/2)+0.5; g.beginPath(); g.moveTo(0,y); g.lineTo(cw,y); g.stroke(); }
-  for (let i=0;i<6;i++){ const x=Math.round((cw-1)*i/5)+0.5; g.beginPath(); g.moveTo(x,0); g.lineTo(x,chH); g.stroke(); }
-  if (rg.n<2){ $('trEmpty').style.display='block'; $('trCur').textContent=$('trMin').textContent=$('trMax').textContent='--'; return; }
+  if (!W || !H) return;
+  if (trC.width!==W*2 || trC.height!==H*2){ trC.width=W*2; trC.height=H*2; }
+  // ui.cpp: TR_GL, TR_GR_PID / TR_GR_NONE, TR_PT, TR_PB. (cx,cy,cw,chh) is the chart with its 1 px border, (px,py,pw,ph) the plot inside it.
+  const GL=74, GR=S.featPid?46:12, PT=11, PB=30, cx=GL, cy=PT, cw=W-GL-GR, chh=H-PT-PB, px=cx+1, py=cy+1, pw=cw-2, ph=chh-2;
+  const g=trC.getContext('2d'); g.setTransform(2,0,0,2,0,0); g.clearRect(0,0,W,H);
+  const FF=getComputedStyle(box).fontFamily, font=(s,w)=>{ g.font=(w||400)+' '+s+'px '+FF; };
+  const fz=v=>fmtSc(v,true).replace(/^\+(0(\.0+)?)$/,'$1');   // tr_fmt(): a plain 0, not +0
+  // the samples, oldest first, pushed to the right-hand edge (ui_trend_chart_push)
+  const start=(rg.next - rg.n + 360)%360, padN = 360-rg.n, NONE=null;
+  const proc=new Array(360).fill(NONE), dim=new Array(360).fill(NONE), outs=new Array(360).fill(NONE), fl=new Array(360).fill(NONE), rc=new Array(360).fill(NONE);
+  let mn=1e9,mx=-1e9,amn=1e9,amx=-1e9;
+  for (let i=0;i<rg.n;i++){ const idx=(start+i)%360, v=rg.v[idx], p=padN+i, phs=rg.p[idx];
+    const prev = i>0 ? rg.p[(idx+359)%360] : 0, next = i<rg.n-1 ? rg.p[(idx+1)%360] : 0, cl=phs!==0, nb=prev!==0||next!==0;
+    proc[p] = cl ? NONE : v; dim[p] = (cl||nb) ? v : NONE; outs[p]=Math.round(rg.o[idx]);
+    fl[p] = (phs===1||prev===1) ? 2 : NONE; rc[p] = (phs===2||prev===2) ? 2 : NONE;
+    if(v<amn)amn=v; if(v>amx)amx=v; if(!cl){ if(v<mn)mn=v; if(v>mx)mx=v; } }
+  // Min, Max and the Auto scale leave the clean cycles out: a flush pulls the reading far away for a minute and
+  // would otherwise squash an hour of process into a flat line. The dip is drawn dim and held at the plot's edge.
+  if (mn>mx){ mn=amn; mx=amx; }
+  const have = rg.n>=2;
+  if (have){ let a=mn, b=mx;
+    if (S.trScaleLimits){ a=Math.min(a,S.alarmLow); b=Math.max(b,S.alarmHigh); }
+    if (b-a<40){ const c=(a+b)/2; a=c-20; b=c+20; }   // never closer than 40 mV top to bottom: sensor noise should not fill the plot
+    const pd=(b-a)*0.08; a-=pd; b+=pd;
+    trAx=trAxis(a,b); }
+  const lo=trAx.lo, hi=trAx.hi, nY=trAx.n, [nX,xStep,xUnit]=TR_XDIV[k];
+  const X=i=>px+Math.floor(pw*i/359), Y=v=>py+ph-Math.round((v-lo)*ph/(hi-lo)), Yc=v=>clamp(Y(v),py,py+ph), Y2=v=>py+ph-Math.floor(v*ph/100);
+  const hl=(y,x0,x1,w)=>{ const yy=Math.round(y)+((w||1)%2?0.5:0); g.beginPath(); g.moveTo(x0,yy); g.lineTo(x1,yy); g.stroke(); };
+  // bottom to top: the dark panel, the zero line, the limit lines, then the chart (border, grid, traces)
+  g.fillStyle='#111821'; g.beginPath(); g.roundRect(cx,cy,cw,chh,4); g.fill();
+  if (lo<0 && hi>0){ g.strokeStyle='#6A7C92'; g.lineWidth=1; hl(Y(0), px, px+pw); }
+  const lines=[]; if (have){ lines.push([S.alarmHigh,'HIGH','#60A5FA',0],[S.alarmLow,'LOW','#F87171',0]); if (S.featPid && S.pidAuto) lines.push([S.sp,'SETPOINT','#C9D3DE',130]); }   // the setpoint only in AUTO: in MANUAL nothing is steering to it
+  for (const [v,name,col] of lines){ if (v<=lo || v>=hi) continue; g.strokeStyle=col; g.lineWidth=2; g.setLineDash([8,6]); hl(Y(v), px, px+pw, 2); g.setLineDash([]); }
+  g.strokeStyle='#3A4656'; g.lineWidth=1; g.beginPath(); g.roundRect(cx+0.5,cy+0.5,cw-1,chh-1,4); g.stroke();
+  g.strokeStyle='rgba(90,112,136,.4)';
+  for (let j=1;j<nY;j++) hl(py+Math.floor(ph*j/nY), px, px+pw);
+  for (let i=1;i<nX;i++){ const x=px+Math.floor(pw*i/nX)+0.5; g.beginPath(); g.moveTo(x,py); g.lineTo(x,py+ph); g.stroke(); }
+  g.save(); g.beginPath(); g.rect(cx,cy,cw,chh); g.clip();
+  function line(arr, col, ymap){ g.strokeStyle=col; g.lineWidth=3; g.lineJoin='round'; g.lineCap='butt'; g.beginPath(); let up=true; for(let i=0;i<360;i++){ if(arr[i]==null){up=true;continue;} const x=X(i),y=ymap(arr[i]); if(up){g.moveTo(x,y);up=false;} else g.lineTo(x,y);} g.stroke(); }
+  // the series, last added first, so the reading ends up on top (LVGL draws the list back to front)
+  if (have && traceOn(2)){ line(rc,'#4ADE80',Y2); line(fl,'#F87171',Y2); }
+  if (have && traceOn(1)) line(outs,'#FBBF24',Y2);
+  if (have && traceOn(0)){ line(dim,'#154754',Yc); line(proc,'#22D3EE',Yc); }
+  g.restore();
+  // limit-line names, over the traces: above the line, or under it when the line is at the very top
+  font(14,500); g.textBaseline='middle'; g.textAlign='left';
+  for (const [v,name,col,dx] of lines){ if (v<=lo || v>=hi) continue; const y=Y(v), txt=name+' '+fz(v), tw=g.measureText(txt).width, ty = (y-4-20<py) ? y+4 : y-4-20;
+    g.fillStyle='rgba(17,24,33,.9)'; g.beginPath(); g.roundRect(cx+8+dx, ty, tw+12, 20, 4); g.fill(); g.fillStyle=col; g.fillText(txt, cx+8+dx+6, ty+11); }
+  // the newest point, marked, on the right-hand border
+  const last = have ? (proc[359]!=null ? proc[359] : dim[359]) : null;
+  const ring=(x,y,r,col)=>{ g.fillStyle='#111821'; g.beginPath(); g.arc(x,y,r,0,7); g.fill(); g.fillStyle=col; g.beginPath(); g.arc(x,y,r-2,0,7); g.fill(); };
+  if (have && traceOn(0) && last!=null) ring(cx+cw-1, clamp(Y(last),py+4,py+ph-5), 6, '#22D3EE');
+  // reading cursor: touch the plot, read the time and the values at that point
+  if (trCurI!=null && (Date.now()-trCurAt>6000 || !have)) trCurI=null;
+  if (trCurI!=null){ const i=clamp(trCurI,padN,359), v = proc[i]!=null ? proc[i] : dim[i];
+    if (v!=null){ const x=X(i);
+      g.fillStyle='rgba(230,237,243,.55)'; g.fillRect(x,py,1,ph);
+      if (traceOn(1)) ring(x+0.5, clamp(Y2(outs[i]),py+4,py+ph-5), 5, '#FBBF24');
+      if (traceOn(0)) ring(x+0.5, clamp(Y(v),py+4,py+ph-5), 5, '#22D3EE');
+      const age=Math.floor((359-i)*WIN_SECS[k]/360);
+      const tTxt = clockUnset() ? (age<60 ? '-'+age+' s' : age<3600 ? '-'+Math.floor((age+30)/60)+' min' : '-'+Math.floor(age/3600)+' h '+pad2(Math.floor(age%3600/60))) : timeStr(S.t-age, WIN_SECS[k]<=3600);
+      const parts=[[tTxt,'#E6EDF3']]; if (traceOn(0)) parts.push([fz(v)+unit(),'#22D3EE']); if (traceOn(1)) parts.push([outs[i]+' %','#FBBF24']);
+      font(20); g.textBaseline='middle'; g.textAlign='left'; const gap=g.measureText('   ').width; let tw=0; parts.forEach(p=>{ tw+=g.measureText(p[0]).width; }); tw+=gap*(parts.length-1);
+      // beside the line, on the side with more room, so it never covers the point it describes
+      const bw=tw+26, bh=34, bx = x < cx+cw/2 ? x+10 : x-10-bw, by=PT+7;
+      g.fillStyle='rgba(11,15,20,.94)'; g.beginPath(); g.roundRect(bx,by,bw,bh,6); g.fill(); g.strokeStyle='#4B5B70'; g.lineWidth=1; g.beginPath(); g.roundRect(bx+0.5,by+0.5,bw-1,bh-1,6); g.stroke();
+      let tx=bx+13; parts.forEach(p=>{ g.fillStyle=p[1]; g.fillText(p[0],tx,by+bh/2+1); tx+=g.measureText(p[0]).width+gap; }); } }
+  // left scale: a number at every grid line
+  font(20); g.textBaseline='middle'; g.textAlign='right'; g.fillStyle='#A9B6C6';
+  for (let j=0;j<=nY;j++) g.fillText(fz(lo+trAx.st*j), GL-8, py+Math.floor(ph*(nY-j)/nY)+1);
+  // right scale: the pump output, 0 to 100 %; dim when its trace is switched off
+  const rowY=PT+chh+7+12;
+  if (S.featPid){ g.textAlign='left'; g.fillStyle = traceOn(1)?'#D9A52B':'#3A4656';
+    g.fillText('100', cx+cw+8, py+1); g.fillText('50', cx+cw+8, py+Math.floor(ph/2)+1); g.fillText('0', cx+cw+8, py+ph+1); g.fillText('%', cx+cw+26, rowY); }
+  // time scale: how long ago, in round steps; each scale's unit under it at the outer corner, in its trace's colour
+  if (unit()){ g.textAlign='left'; g.fillStyle='#22D3EE'; g.fillText('mV', 2, rowY); }
+  g.fillStyle='#8B98A9';
+  for (let i=0;i<=nX;i++){ const x = i===0 ? cx : i===nX ? cx+cw : px+Math.floor(pw*i/nX); g.textAlign = i===0?'left':i===nX?'right':'center';
+    g.fillText(i===nX ? 'now' : '-'+(nX-i)*xStep+(i===0?' '+xUnit:''), x, rowY); }
+  if (!have){ $('trEmpty').style.display='block'; $('trMin').textContent=$('trMax').textContent='--'; return; }
   $('trEmpty').style.display='none';
-  const start=(rg.next - rg.n + 360)%360, padN = 360-rg.n;
-  let mn=1e9,mx=-1e9; const vals=new Array(360).fill(null), outs=new Array(360).fill(null), phs=new Array(360).fill(0);
-  for (let i=0;i<rg.n;i++){ const idx=(start+i)%360; vals[padN+i]=rg.v[idx]; outs[padN+i]=rg.o[idx]; phs[padN+i]=rg.p[idx]; if(rg.v[idx]<mn)mn=rg.v[idx]; if(rg.v[idx]>mx)mx=rg.v[idx]; }
-  let range=mx-mn; if(range<20) range=20; const pd=range*0.15; let lo=mn-pd, hi=mx+pd; const st=niceStep((hi-lo)/6); lo=Math.floor(lo/st)*st; hi=Math.ceil(hi/st)*st;
-  if (Math.round((hi-lo)/st)%2) hi+=st;   // an even number of steps, so the middle grid line is a round number too
-  $('trYt').textContent=fmtSc(hi,true); $('trYm').textContent=fmtSc((lo+hi)/2,true); $('trYb').textContent=fmtSc(lo,true);
-  const X=i=>(cw-1)*i/359, Y=v=>(chH-1)*(1-(v-lo)/(hi-lo)), Y2=v=>(chH-1)*(1-v/100);
-  function line(arr, col, ymap, width){ g.strokeStyle=col; g.lineWidth=width||3; g.lineJoin='round'; g.beginPath(); let up=true; for(let i=0;i<360;i++){ if(arr[i]==null){up=true;continue;} const x=X(i),y=ymap(arr[i]); if(up){g.moveTo(x,y);up=false;} else g.lineTo(x,y);} g.stroke(); }
-  if (traceOn(2)){
-    const grey=new Array(360).fill(null), red=new Array(360).fill(null), grn=new Array(360).fill(null);
-    for (let i=padN;i<360;i++){ const ph=phs[i], prev=i>padN?phs[i-1]:ph, next=i<359?phs[i+1]:ph; const act=ph!==0, edge=act&&(prev===0||next===0);
-      grey[i] = !act?2:(edge?25:null); red[i] = ph===1?25:null; grn[i] = (ph===2||(ph===1&&next===2))?25:null; }
-    line(grey,'#8B98A9',Y2); line(red,'#F87171',Y2); line(grn,'#4ADE80',Y2);
-  }
-  if (traceOn(1)) line(outs,'#FBBF24',Y2);
-  if (traceOn(0)) line(vals,'#22D3EE',Y);
-  const newest=(rg.next-1+360)%360;
-  $('trCur').textContent=fmtSc(rg.v[newest],true); $('trMin').textContent=fmtSc(mn,true); $('trMax').textContent=fmtSc(mx,true);
+  $('trCur').textContent=fz(rg.v[(rg.next+359)%360]); $('trMin').textContent=fz(mn); $('trMax').textContent=fz(mx);
 }
+function trTouch(e){ const r=trC.getBoundingClientRect(), W=trC.parentElement.clientWidth; if (!r.width) return;
+  const x=(e.clientX-r.left)*W/r.width, GL=74, GR=S.featPid?46:12, k=S.trendScale, rg = k===6 ? S.fast : S.slow[k]; if (rg.n<2) return;
+  trCurI=clamp(Math.floor(((x-GL-1)*359+(W-GL-GR-2)/2)/(W-GL-GR-2)),0,359); trCurAt=Date.now(); renderTrend(); }
+trC.onpointerdown=e=>{ trC.setPointerCapture(e.pointerId); trTouch(e); };
+trC.onpointermove=e=>{ if (e.buttons) trTouch(e); };
 
 // ------------------------------------------------------------------ scope chart (ui_scope_push)
 const scC=$('scC');
@@ -991,7 +1073,7 @@ function cfgSay(ok,msg){ S.cfgIo=msg; S.cfgIoOk=ok; S.cfgIoAt=performance.now();
 function cfgExport(){
   if (!S.usb){ cfgSay(false,'No USB stick'); return; }
   const fmt=(v,p)=> p==='b' ? (v?1:0) : p ? (+v).toFixed(p) : Math.round(v);
-  const rows=['# MicroMetrix SCM Model 247 configuration','# GigaView firmware 0.9.88, exported '+dateStr(S.t)+' '+timeStr(S.t,true),'# One setting per line: name = value. Lines starting with # are ignored.',''];
+  const rows=['# MicroMetrix SCM Model 247 configuration','# GigaView firmware 0.9.89, exported '+dateStr(S.t)+' '+timeStr(S.t,true),'# One setting per line: name = value. Lines starting with # are ignored.',''];
   CFG_KEYS.forEach(k=>rows.push(k[0]+' = '+fmt(S[k[1]],k[4])));
   rows.push('','# Calibration of the sensor input and the 4-20 mA outputs. Import applies','# these too; Service > Factory reset restores the built-in values.');
   CAL_KEYS.forEach(k=>rows.push(k[0]+' = '+fmt(S[k[1]],k[2])));
@@ -1149,7 +1231,7 @@ function buildMenu(){
     r.onclick=()=>{ if (G.screen){ show(G.screen); return; } if (G.help){ $('help').classList.add('on'); return; } S.cfgGroup=i; renderConfig(); $('rows').scrollTop=0; };
     m.appendChild(r);
   });
-  const fw=document.createElement('div'); fw.className='crow2 ro'; fw.innerHTML='<span class="n">Firmware</span><span class="v" style="color:#8B98A9">v0.9.88</span>'; m.appendChild(fw);
+  const fw=document.createElement('div'); fw.className='crow2 ro'; fw.innerHTML='<span class="n">Firmware</span><span class="v" style="color:#8B98A9">v0.9.89</span>'; m.appendChild(fw);
 }
 // Calibration (0.9.80): the six numbers that tie the unit to its wiring, in one list behind the service PIN. Not on the Config menu: Service opens it.
 GROUPS.push({name:'Calibration', icon:'wrench', hidden:true, rows:[ {n:'Sensor input at 4 mA', f:'calVmin', cal:1}, {n:'Sensor input at 20 mA', f:'calVmax', cal:1}, {n:'Reading output, 4 mA point', f:'dac4', cal:1},
@@ -1256,6 +1338,9 @@ $('bClean').onclick=()=>{ if(S.cleanActive) return; confirm('Start a clean cycle
 $('bPid').onclick=()=>{ if(!S.doseReady || S.fault) return; openEditor('tomanual'); };
 $('scmMode').onclick=askMode;
 $('bWin').onclick=()=>{ const i=ORDER.indexOf(S.trendScale); S.trendScale=ORDER[(i+1)%7]; renderTrend(); };
+$('bWinL').onclick=()=>{ const i=ORDER.indexOf(S.trendScale); if (i>0){ S.trendScale=ORDER[i-1]; renderTrend(); } };
+$('bWinR').onclick=()=>{ const i=ORDER.indexOf(S.trendScale); if (i<ORDER.length-1){ S.trendScale=ORDER[i+1]; renderTrend(); } };
+$('bScale').onclick=()=>{ S.trScaleLimits=!S.trScaleLimits; renderTrend(); };
 document.querySelectorAll('#chips .chipb').forEach(c=>c.onclick=()=>{ S.traces^=(1<<+c.dataset.i); renderTrend(); });
 $('tHealth').onclick=()=>{ renderHist(); $('hist').classList.add('on'); };
 $('histX').onclick=()=>$('hist').classList.remove('on');
