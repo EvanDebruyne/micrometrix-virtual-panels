@@ -24,6 +24,11 @@ body{margin:0;background:var(--pg-bg);color:var(--pg-text);font-family:Montserra
 .head .sub{color:var(--pg-muted);font-size:13px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
 @media (max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}}
+/* What a visitor sees (the default): the device and nothing else. ?bench=1 brings
+   back the scenario buttons, the file list and the notes for bench work. */
+html.pub .below,html.pub .side{display:none!important}
+html.pub .grid{grid-template-columns:minmax(0,1fr)!important}
+html.pub .stage{margin-inline:auto}
 .stage{position:relative;width:100%;aspect-ratio:800/480;max-width:800px}
 .bezel{position:absolute;inset:0;border-radius:12px;background:#0B0F14;box-shadow:0 0 0 1px var(--pg-line),0 14px 40px -18px rgba(0,0,0,.55);overflow:hidden}
 #dev{position:absolute;left:0;top:0;width:800px;height:480px;transform-origin:0 0;background:#0B0F14;color:#E6EDF3;font-family:Montserrat,"Segoe UI",Arial,sans-serif;user-select:none;-webkit-user-select:none;overflow:hidden;touch-action:manipulation}
@@ -521,6 +526,7 @@ const clamp = (v,a,b) => v<a?a:v>b?b:v;
 // ?bare=1 shows the device alone (embedding, screenshots); ?screen=config&group=1 deep-links a screen.
 const Q = new URLSearchParams(location.search);
 if (Q.get('bare')==='1') document.documentElement.classList.add('bare');
+else if (Q.get('bench')!=='1') document.documentElement.classList.add('pub');
 const BOOT_SCREEN = ['scm','trend','scope','files','config','service'].includes(Q.get('screen')) ? Q.get('screen') : 'scm';
 
 // ------------------------------------------------------------------ scale

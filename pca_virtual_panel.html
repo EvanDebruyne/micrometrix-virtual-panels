@@ -23,6 +23,11 @@ body{margin:0;background:var(--pg-bg);color:var(--pg-text);font-family:Montserra
 .head .sub{color:var(--pg-muted);font-size:13px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
 @media (max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}}
+/* What a visitor sees (the default): the device and nothing else. ?bench=1 brings
+   back the scenario buttons, the file list and the notes for bench work. */
+html.pub .below,html.pub .side{display:none!important}
+html.pub .grid{grid-template-columns:minmax(0,1fr)!important}
+html.pub .stage{margin-inline:auto}
 .stage{position:relative;width:100%;aspect-ratio:800/480;max-width:800px}
 .bezel{position:absolute;inset:0;border-radius:12px;background:#0B0F14;box-shadow:0 0 0 1px var(--pg-line),0 14px 40px -18px rgba(0,0,0,.55);overflow:hidden}
 #dev{position:absolute;left:0;top:0;width:800px;height:480px;transform-origin:0 0;background:#0B0F14;color:#E6EDF3;font-family:Montserrat,"Segoe UI",Arial,sans-serif;user-select:none;-webkit-user-select:none;overflow:hidden;touch-action:manipulation}
@@ -57,19 +62,27 @@ kbd{font:inherit;background:var(--pg-chip);border:1px solid var(--pg-line);borde
 #dev *{box-sizing:border-box}
 #dev .c-accent{color:#22D3EE}
 #top{position:absolute;left:0;top:0;width:800px;height:44px;background:#141C26;border-bottom:1px solid #3A4656}
-#top .logo{position:absolute;left:14px;top:5px;width:150px;height:33px;display:block;cursor:pointer}
-#top .brand{position:absolute;left:178px;top:0;line-height:43px;color:#22D3EE;font-size:20px;font-weight:500}
+#top .logo{position:absolute;left:76px;top:5px;width:150px;height:33px;display:block;cursor:pointer}
+#top .brand{position:absolute;left:240px;top:0;line-height:43px;color:#22D3EE;font-size:20px;font-weight:500}
 #top .title{position:absolute;top:0;line-height:44px;color:#8B98A9;font-size:14px;white-space:nowrap}
 #top .caldue{position:absolute;top:6px;height:32px;line-height:26px;padding:0 10px;border:2px solid #F87171;border-radius:6px;font-size:20px;font-weight:500;cursor:pointer}
 #top .tbadge{position:absolute;top:6px;height:32px;line-height:26px;padding:0 10px;border:2px solid #4ADE80;border-radius:6px;font-size:20px;font-weight:500;white-space:nowrap}
 #top .clock{position:absolute;right:14px;top:0;line-height:43px;color:#8B98A9;font-size:20px;font-variant-numeric:tabular-nums}
-#nav{position:absolute;left:0;top:44px;width:110px;height:436px;background:#141C26;border-right:1px solid #3A4656;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center}
-#nav .it{width:94px;height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:10px;color:#8B98A9;cursor:pointer}
-#nav .it svg{width:28px;height:28px;fill:currentColor}
-#nav .it span{font-size:20px}
+/* 0.9.64: the rail is a drawer (the SCM's 0.9.79/0.9.81). The menu button (top left) opens it over the screen; a tap outside closes it. */
+.menub{width:72px;height:44px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
+.menub i{display:block;width:30px;height:3px;background:#E6EDF3;border-radius:1px;box-shadow:0 10px 0 #E6EDF3,0 -10px 0 #E6EDF3}
+#top .menub{position:absolute;left:0;top:0}
+#navBack{position:absolute;left:0;top:0;width:800px;height:480px;background:rgba(0,0,0,.5);display:none;z-index:5}
+#navBack.open{display:block}
+#nav{position:absolute;left:0;top:0;width:250px;height:480px;box-sizing:border-box;padding:0 10px 10px 0;background:#141C26;border-right:1px solid #3A4656;display:none;flex-direction:column;z-index:6}
+#nav.open{display:flex}
+#nav .mh{height:44px;flex:none;display:flex;align-items:center;gap:4px;color:#E6EDF3;font-size:20px;cursor:pointer;border-bottom:1px solid #3A4656;margin-bottom:8px}
+#nav .it{flex:1;margin-left:10px;padding-left:16px;display:flex;flex-direction:row;align-items:center;gap:16px;border-radius:10px;color:#8B98A9;cursor:pointer}
+#nav .it svg{width:28px;height:28px;fill:currentColor;flex:none}
+#nav .it span{font-size:28px}
 #nav .it.on{background:#1B2635;color:#22D3EE}
 #nav .it:active{background:#131b26}
-#content{position:absolute;left:110px;top:44px;width:690px;height:436px;padding:14px}
+#content{position:absolute;left:0;top:44px;width:800px;height:436px;padding:14px}
 .scr{position:absolute;inset:14px;display:none;flex-direction:column}
 .scr.on{display:flex}
 .card{background:#141C26;border:1px solid #3A4656;border-radius:12px;padding:12px}
@@ -204,6 +217,10 @@ kbd{font:inherit;background:var(--pg-chip);border:1px solid var(--pg-line);borde
 .modal{position:absolute;left:0;top:0;width:800px;height:480px;background:rgba(0,0,0,.7);display:none}
 .modal.on{display:block}
 #confirm .dlg{position:absolute;left:120px;top:50%;transform:translateY(-50%);width:560px;padding:20px;display:flex;flex-direction:column;gap:14px}
+#cfRows{display:flex;flex-direction:column;gap:6px}
+#cfRows .rr{display:flex;justify-content:space-between;align-items:center;background:#1B2635;border:1px solid #3A4656;border-radius:10px;padding:0 10px;height:40px;font-size:18px;cursor:pointer;user-select:none}
+#cfRows .rr:active{background:#141c26}
+#cfRows .rr .v{color:#22D3EE}
 #help .dlg{position:absolute;left:190px;top:70px;width:420px;height:340px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:8px}
 #help .hh{width:100%;height:48px;display:flex;align-items:center;justify-content:space-between}
 #help .hh .t{font-size:28px;color:#E6EDF3}
@@ -252,7 +269,7 @@ kbd{font:inherit;background:var(--pg-chip);border:1px solid var(--pg-line);borde
 <div class="wrap">
   <div class="head">
     <h1>PCA Model 247 &mdash; virtual panel</h1>
-    <div class="sub">Interactive simulation of the touchscreen, built from firmware v0.9.61. Tap the screen as you would the real one. No hardware, nothing is written anywhere.</div>
+    <div class="sub">Interactive simulation of the touchscreen, built from firmware v0.9.64. Tap the screen as you would the real one. No hardware, nothing is written anywhere.</div>
   </div>
 
   <div class="grid">
@@ -262,6 +279,7 @@ kbd{font:inherit;background:var(--pg-chip);border:1px solid var(--pg-line);borde
           <div id="dev" aria-label="PCA instrument screen">
             <!-- top bar -->
             <div id="top">
+              <div class="menub" id="menuBtn" title="Menu"><i></i></div>
               <img class="logo" id="logo" alt="Micrometrix" src="data:image/png;base64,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">
               <div class="brand" id="brand">PCA Model 247</div>
               <div class="title" id="scrTitle" style="left:0"></div>
@@ -269,8 +287,10 @@ kbd{font:inherit;background:var(--pg-chip);border:1px solid var(--pg-line);borde
               <div class="tbadge" id="tbadge" style="display:none;left:0"></div>
               <div class="clock" id="clock">--:--:--</div>
             </div>
-            <!-- nav rail: Home / Titrate / Scope / Files / Config (NAV_SCREEN in ui.cpp) -->
+            <!-- menu drawer (0.9.64; was the nav rail): Home / Titrate / Scope / Files / Config (NAV_SCREEN in ui.cpp) -->
+            <div id="navBack"></div>
             <div id="nav">
+              <div class="mh" id="navHead"><div class="menub"><i></i></div><span>Menu</span></div>
               <div class="it on" data-s="home"><svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3z"/></svg><span>Home</span></div>
               <div class="it" data-s="titrate"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg><span>Titrate</span></div>
               <div class="it" data-s="scope"><svg viewBox="0 0 24 24"><path d="M12 5C6.5 5 2.6 9.1 1 12c1.6 2.9 5.5 7 11 7s9.4-4.1 11-7c-1.6-2.9-5.5-7-11-7zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg><span>Scope</span></div>
@@ -466,6 +486,7 @@ kbd{font:inherit;background:var(--pg-chip);border:1px solid var(--pg-line);borde
             <div class="modal" id="confirm">
               <div class="card dlg">
                 <div class="q" id="cfQ"></div>
+                <div id="cfRows" style="display:none"></div>
                 <div class="s" id="cfS"></div>
                 <div class="bb"><div class="btn" id="cfNo">Cancel</div><div class="btn ink" id="cfAlt" style="background:#22D3EE;display:none">Use last</div><div class="btn ink" id="cfYes" style="background:#4ADE80">Confirm</div></div>
               </div>
@@ -534,6 +555,11 @@ kbd{font:inherit;background:var(--pg-chip);border:1px solid var(--pg-line);borde
           <button class="sc on" data-g="usb" data-v="in">Inserted</button>
           <button class="sc" data-g="usb" data-v="out">Removed</button>
         </div>
+        <div class="row"><span class="lab">Clock</span>
+          <button class="sc on" data-g="clock" data-v="set">Set</button>
+          <button class="sc" data-g="clock" data-v="lost">Lost at power-off</button>
+          <button class="sc" data-g="clock" data-v="dip">Supply dip</button>
+        </div>
         <div class="row"><span class="lab">Pump motor supply</span>
           <button class="sc on" data-g="ppower" data-v="on">On</button>
           <button class="sc" data-g="ppower" data-v="off">Off</button>
@@ -565,6 +591,8 @@ kbd{font:inherit;background:var(--pg-chip);border:1px solid var(--pg-line);borde
 <script>
 (function(){
 'use strict';
+// ?bench=1 shows the scenario buttons, the file list and the notes; without it, the device alone.
+if (new URLSearchParams(location.search).get('bench')!=='1') document.documentElement.classList.add('pub');
 const $ = id => document.getElementById(id);
 const clamp = (v,a,b) => v<a?a:v>b?b:v;
 const gauss = () => { let u=0,v=0; while(!u) u=Math.random(); v=Math.random(); return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v); };
@@ -575,14 +603,15 @@ function fit(){ const s = stage.clientWidth/800; dev.style.transform = 'scale('+
 new ResizeObserver(fit).observe(stage); fit();
 
 // ------------------------------------------------------------------ firmware constants (PCA 0.9.21)
-const FW = '0.9.61';
+const FW = '0.9.64';
 const DEF = { zero:0, gain:1.00, avg:32, showAbs:false, showRaw:false, calVmin:0.478, calVmax:2.340,
   sps:800, doseSteps:9690, ulStep:0.0258, ulDrop:12.5, primeSps:2000, primeTo:600,
-  band:2.5, target:0, expectUl:0, lastUl:0, lastMl:0, sampleMl:0, titrant:0, titrantMeq:1.0, stableWin:15, stableMv:3.0, approach:0.80, settle:10, maxDrops:20, openDrops:5, maxMl:10.0, bright:80, calInt:90, pin:'0000', pPowerSense:false, calSps:1500 };   // the demo's own PIN - deliberately NOT the factory PIN, this page is public
+  band:2.5, target:0, expectUl:0, lastUl:0, lastMl:0, sampleMl:0, sampleKind:0, titrant:0, titrantMeq:1.0, stableWin:15, stableMv:3.0, approach:0.80, settle:10, maxDrops:20, openDrops:5, maxMl:10.0, bright:80, calInt:90, pin:'0000', pPowerSense:false, calSps:1500 };   // the demo's own PIN - deliberately NOT the factory PIN, this page is public
 const TRUE_UL_STEP = 0.0258;         // what the simulated pump really moves per step
 const DT = 0.25;                     // the firmware's 250 ms reading / titrator tick
 const RESPONSE_MV = 3.0, AT_MAX_STEPS = 200, AT_NO_RESPONSE_DOSES = 8, AT_NO_RESPONSE_MAX_FRAC = 0.10, AT_STEEP_RATIO = 3, AT_STEEPEN_RATIO = 1.5, AT_STEEP_CAP_FRAC = 0.25, AT_RAMP_FACTOR = 1.5;   // 3 until 0.9.32, 5 until 0.9.40
 // titration mode (0.9.31): presets of approach / settle / largest dose; Custom when they match none
+const NO_ANSWER_S = 25;              // 0.9.63: a dose nothing answered is judged by then (the learned delay can stretch it)
 const SETTLE_MAX_S = 60;             // 0.9.50: a dose is judged after this long at the latest... (120 until 0.9.59)
 const SETTLE_HARD_S = 120;           // 0.9.52: ...unless the reading is still clearly moving; then this (240 until 0.9.59)
 const PRED_Q_MIN = 0.10, PRED_Q_MAX = 0.75, PRED_HOLD_S = 5, HIST_N = 320;   // 0.9.52: predicted settling
@@ -605,6 +634,9 @@ const TITRANT_KINDS=[{name:'PolyDADMAC',cationic:true},{name:'PVSK',cationic:fal
 function titrantName(){ return TITRANT_KINDS[S.titrant%4].name; }
 function titrantCationic(){ return TITRANT_KINDS[S.titrant%4].cationic; }
 function chargeUeqL(ul){ if (!(ul>0) || !(S.sampleMl>0) || !(S.titrantMeq>0)) return 0; const c=ul*S.titrantMeq/S.sampleMl; return titrantCationic()?-c:c; }
+const SAMPLE_KINDS=['Raw / sewage water','Process / dirty water','Tap water + PVSK','Tap water + coffee','Tap water, plain','Known standard','Other'];   // 0.9.63
+function sampleKindName(){ return SAMPLE_KINDS[S.sampleKind%7]; }
+function sampleKindNext(){ S.sampleKind=(S.sampleKind+1)%7; dirty(); }
 function titrantNext(){ S.titrant=(S.titrant+1)%4; dirty(); S.atStatus='Titrant: '+titrantName()+' ('+(titrantCationic()?'cationic':'anionic')+') at '+S.titrantMeq.toFixed(2)+' meq/L - results in ueq/L need Sample volume'; }
 function atLastOffer(){ if (S.lastUl<=0) return 0; return (S.sampleMl>0 && S.lastMl>0) ? S.lastUl*S.sampleMl/S.lastMl : S.lastUl; }   // 0.9.53
 const TITR_MAX = 600, TITR_MIN_S = 3, OVERSHOOT_S = 2, NEUTRAL = 5;
@@ -664,6 +696,8 @@ function pad2(n){ return (n<10?'0':'')+n; }
 function tm(t){ const d=new Date(Math.floor(t)*1000); return {y:d.getFullYear(),mo:d.getMonth()+1,d:d.getDate(),h:d.getHours(),mi:d.getMinutes(),s:d.getSeconds()}; }
 function dateStr(t){ const x=tm(t); return x.y+'-'+pad2(x.mo)+'-'+pad2(x.d); }
 function timeStr(t, sec){ const x=tm(t); return pad2(x.h)+':'+pad2(x.mi)+(sec?':'+pad2(x.s):''); }
+// Clock not set (0.9.62): a clock chip that loses power starts again at 2000-01-01 00:00:00 and counts on. A date before 2025 means it has not been set.
+function clockUnset(){ return tm(S.t).y < 2025; }
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 // fmt_mv(): "%+.*f", and "0" when no digit 1-9 would show (no "-0")
 function fmtMv(v, dec){ const s=(v<0?'-':'+')+Math.abs(v).toFixed(dec); return /[1-9]/.test(s) ? s : '0'; }
@@ -957,12 +991,13 @@ function atService(){
       const creeping = A.answered && atRecentToward(toward0) >= 0.5*S.stableMv;
       if (creeping && !A.creepFlagged){ A.creepFlagged=true; R.creeping++; }
       let how=0, rj=S.disp;
-      if (settled && !creeping && (A.answered || !waitAnswer || elapsed >= SETTLE_MAX_S)) how=1;
+      const noAnswerS = Math.min(SETTLE_MAX_S, Math.max(NO_ANSWER_S, floorS + S.stableWin));   // 0.9.63
+      if (settled && !creeping && (A.answered || !waitAnswer || elapsed >= noAnswerS)) how=1;
       else if (havePred && A.answered){
         const past = A.sign0>0 ? (A.predMv <= S.target + S.band) : (A.predMv >= S.target - S.band);
         if (!past){ how=2; rj=A.predMv; }
       }
-      if (!how){ if (elapsed >= SETTLE_HARD_S) how=4; else if (elapsed >= SETTLE_MAX_S && (!A.answered || !moving)) how=3; }
+      if (!how){ if (elapsed >= SETTLE_HARD_S) how=4; else if (!A.answered && elapsed >= noAnswerS) how=3; else if (elapsed >= SETTLE_MAX_S && !moving) how=3; }   // 0.9.63: nothing answered -> judged at noAnswerS
       if (!how){
         if (elapsed !== A.saidS){ A.saidS=elapsed; S.atStatus='Dose '+A.steps+': '+(!A.answered?'waiting for a response':(settled&&creeping)?'still creeping toward the target':(A.predHave?'responding, predicting the end':'responding'))+' ('+elapsed+'s)'; }
         return;
@@ -973,7 +1008,8 @@ function atService(){
       if (Math.abs(r-S.target) <= S.band){ atFinish(AT.DONE,'Endpoint reached (settled, inside band)',TO.ENDPOINT_BAND); return; }
       if ((A.sign0>0 && r<S.target) || (A.sign0<0 && r>S.target)){ atFinish(AT.DONE,'Endpoint (crossed zero)',TO.ENDPOINT_CROSSED); return; }
       // 0.9.40: judged over the span since the reading last moved measurably; ramp; steep-part slowdown
-      const spanMv=(rj-A.refReading)*toward, spanUl=nowUl-A.refVolume, measured=spanUl>0 && Math.abs(rj-A.refReading)>=resp;   // 0.9.52: on the judged reading
+      const awaySmall=(rj-A.refReading)*toward<0 && Math.abs(rj-A.refReading)<S.stableMv;   // 0.9.63: a wobble away smaller than the Allowed drift is not a wrong direction (run 027)
+      const spanMv=(rj-A.refReading)*toward, spanUl=nowUl-A.refVolume, measured=spanUl>0 && Math.abs(rj-A.refReading)>=resp && !awaySmall;   // 0.9.52: on the judged reading
       const lastMv=(rj-A.prevReading)*toward, lastG=doseUl>0?lastMv/doseUl:0;
       let wrongDir=false, why='', gSize=A.gain;
       A.judgedMv=rj; A.judgedUl=nowUl;   // 0.9.53: for the interpolated endpoint
@@ -1008,7 +1044,7 @@ function atService(){
       } else inc=maxu;
       if (inc < minu){ inc=minu; floored=true; }
       if (inc > maxu) inc=maxu;
-      const ramp=AT_RAMP_FACTOR*Math.max(doseUl,minu);
+      const ramp=Math.max(AT_RAMP_FACTOR*Math.max(doseUl,minu), Math.max(doseUl,minu)+minu);   // 0.9.63: at least one drop more (1.5 drops rounded down was one drop again: runs 027/029)
       if (inc > ramp){ inc=ramp; R.ramped++; if (!why) why=' ramp'; }
       if ((how===3 || how===4) && A.answered && doseUl>=minu && inc>doseUl){ inc=doseUl; if (!why) why=' held'; }   // 0.9.53: no growth after a cap
       if (A.cap>0 && inc>A.cap) inc=A.cap;
@@ -1039,6 +1075,7 @@ function autoToggle(){
 // ------------------------------------------------------------------ run file (write_run_csv) and names
 function baseName(R){
   const x=tm(R.startT);
+  if (x.y < 2025) return 'PCA_run_'+String(R.seq%1000).padStart(3,'0');   // clock not set (0.9.62): a date-shaped name would be a lie
   return x.y+'-'+pad2(x.mo)+'-'+pad2(x.d)+'_'+pad2(x.h)+'-'+pad2(x.mi)+'-'+pad2(x.s)+'_'+String(R.seq%1000).padStart(3,'0');
 }
 function runCsv(R){
@@ -1073,6 +1110,7 @@ function runCsv(R){
   L.push('Gain_max_mV_per_uL,'+(S.at.gainMax||0).toFixed(4),'Doses_creeping,'+(R.creeping||0),'Opening_dose_crossed,'+(R.openingCross?'YES':'NO'));   // 0.9.61
   L.push('Sample_mL,'+S.sampleMl.toFixed(1),'Endpoint_interpolated_uL,'+(inProg?0:(R.endpointUl||0)).toFixed(1),'Result_uL_per_mL,'+((S.sampleMl>0&&!inProg)?(R.endpointUl||0)/S.sampleMl:0).toFixed(3));   // 0.9.53
   { const ch=inProg?0:chargeUeqL(R.endpointUl||0); L.push('Titrant,'+titrantName(),'Titrant_polarity,'+(titrantCationic()?'CATIONIC':'ANIONIC'),'Titrant_meq_L,'+S.titrantMeq.toFixed(3),'Charge_ueq_L,'+ch.toFixed(1),'Charge_reported,'+(ch!==0?'YES':'NO')); }   // 0.9.55
+  L.push('Sample_type,'+sampleKindName());   // 0.9.63
   S.at.log.forEach((d,i)=>L.push('Dose_'+(i+1)+',at='+d.tDose+'s uL='+d.ul.toFixed(1)+' judged='+d.tJudge+'s how='+AT_HOW[d.how]+' r='+d.r.toFixed(1)+' final='+d.final.toFixed(1)+' gain='+d.gain.toFixed(4)));
   L.push('Pump_idle_before_run_s,'+R.idleBefore,'Pump_primed_since_boot,YES');
   L.push('','Second,mV,Titrant_uL,Titrant_mL,Phase,Dose,Settled,Clipped,Manual');
@@ -1198,7 +1236,7 @@ function seedHistory(){
   }
 }
 // ------------------------------------------------------------------ calibration reminder + service access
-function calStatus(){ if (S.calInt===0) return {st:'off',d:0}; const due=S.calLast+S.calInt*86400;
+function calStatus(){ if (S.calInt===0) return {st:'off',d:0}; if (clockUnset()) return {st:'noclock',d:0}; const due=S.calLast+S.calInt*86400;
   return S.t<due ? {st:'ok',d:Math.ceil((due-S.t)/86400)} : {st:'due',d:Math.floor((S.t-due)/86400)}; }
 function unlocked(){ if (S.unlockedUntil && Date.now()>S.unlockedUntil){ S.unlockedUntil=0; S.svcStatus='Locked automatically after 5 minutes'; } return S.unlockedUntil>0; }
 function touchSvc(){ if (S.unlockedUntil) S.unlockedUntil=Date.now()+5*60*1000; }
@@ -1218,8 +1256,10 @@ const mctx=document.createElement('canvas').getContext('2d');
 function measure(txt,px,w){ mctx.font=(w||400)+' '+px+'px Montserrat, Arial'; return mctx.measureText(txt).width; }
 const TITLE={home:'Particle Charge Analyzer',manual:'Manual titration',titrate:'Titration',scope:'Signal Health',files:'File Utilities',config:'Configuration',pump:'Dosing Pump',service:'Service & Calibration'};
 function renderTop(){
-  $('clock').textContent=timeStr(S.t,true);
-  const cs=calStatus(), cd=$('caldue'), tt=$('scrTitle'), x=178+measure('PCA Model 247',20,500)+14;
+  const ck=$('clock'), cu=clockUnset();   // not set (0.9.62): say what to do, amber, instead of a time that is no time of day
+  ck.textContent = cu ? 'SET CLOCK' : timeStr(S.t,true); ck.style.color = cu ? '#FBBF24' : '';
+  document.querySelectorAll('.sc[data-g="clock"]').forEach(x=>x.classList.toggle('on', x.dataset.v==='lost' ? cu : x.dataset.v==='set' ? !cu : false));
+  const cs=calStatus(), cd=$('caldue'), tt=$('scrTitle'), x=240+measure('PCA Model 247',20,500)+14;
   const tb=$('tbadge'); tt.style.left=x+'px'; cd.style.left=x+'px'; tb.style.left=x+'px';
   const R=S.run, active=R&&R.active;
   if (cs.st==='due'){ tt.style.display='none'; tb.style.display='none'; cd.style.display='block'; cd.style.background=blink?'#F87171':'transparent'; cd.style.color=blink?'#0B0F14':'#F87171'; }
@@ -1392,7 +1432,7 @@ function renderHist(){
 const CFG_KEYS = [
   ['gain','gain',0.10,10,3], ['avg_samples','avg',1,1000,0], ['main_readout_absolute','showAbs',0,1,'b'],
   ['at_open_drops','openDrops',1,100,0], ['at_max_ml','maxMl',0.1,500,3], ['at_band_mv','band',0.5,100,3],
-  ['at_target_mv','target',-500,500,2], ['at_stable_window_s','stableWin',2,300,0], ['at_drift_mv','stableMv',0.5,50,1], ['at_expected_ul','expectUl',0,10000,1], ['at_last_result_ul','lastUl',0,10000,1], ['sample_ml','sampleMl',0,5000,1], ['titrant','titrant',0,3,0], ['titrant_meq_l','titrantMeq',0,100,2], ['at_last_result_ml','lastMl',0,5000,1],
+  ['at_target_mv','target',-500,500,2], ['at_stable_window_s','stableWin',2,300,0], ['at_drift_mv','stableMv',0.5,50,1], ['at_expected_ul','expectUl',0,10000,1], ['at_last_result_ul','lastUl',0,10000,1], ['sample_ml','sampleMl',0,5000,1], ['titrant','titrant',0,3,0], ['sample_type','sampleKind',0,6,0], ['titrant_meq_l','titrantMeq',0,100,2], ['at_last_result_ml','lastMl',0,5000,1],
   ['at_approach','approach',0.10,1,3], ['at_settle_s','settle',1,600,0], ['at_max_dose_drops','maxDrops',1,100,0],
   ['pump_steps_per_s','sps',20,PUMP_MAX_SPS,0], ['pump_dose_steps','doseSteps',1,1000000,0],
   ['prime_steps_per_s','primeSps',20,PUMP_MAX_SPS,0], ['prime_auto_stop_s','primeTo',0,7200,0], ['cal_run_steps_per_s','calSps',20,PUMP_MAX_SPS,0],
@@ -1492,6 +1532,7 @@ function renderPump(){
 function renderService(){
   const cs=calStatus(), st=$('svState');
   if (cs.st==='off'){ st.textContent='Reminder off'; st.style.color='#8B98A9'; }
+  else if (cs.st==='noclock'){ st.textContent='Unknown - clock not set'; st.style.color='#FBBF24'; }
   else if (cs.st==='ok'){ st.textContent='OK - due in '+cs.d+' day'+(cs.d===1?'':'s'); st.style.color='#4ADE80'; }
   else { st.textContent=cs.d===0?'DUE today':'OVERDUE '+cs.d+' day'+(cs.d===1?'':'s'); st.style.color='#F87171'; }
   $('svLast').textContent=dateStr(S.calLast);
@@ -1521,7 +1562,7 @@ const ICONS={book:'M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2
 };
 const GROUPS=[
   {name:'Sensor', icon:'eye', inst:true, rows:[{n:'Sensitivity (gain)',f:'gain'},{n:'Averaging (samples)',f:'avg'},{n:'Input @ 4 mA  (-1000 mV)',f:'calVmin'},{n:'Input @ 20 mA (+1000 mV)',f:'calVmax'},{n:'Raw ADC readout (diag)',t:'raw'}]},
-  {name:'Titrate', icon:'bolt', rows:[{n:'Mode',t:'atmode'},{n:'Titrant',t:'titrant'},{n:'Titrant strength',f:'titrantMeq'},{n:'Sample volume',f:'sampleMl'},{n:'Opening dose',f:'openDrops'},{n:'Expected titrant',f:'expectUl'},{n:'Max titrant',f:'maxMl'},{n:'Endpoint band',f:'band'},{n:'Endpoint target',f:'target'},{n:'Stability window',f:'stableWin'},{n:'Allowed drift',f:'stableMv'},{n:'Approach factor',f:'approach'},{n:'Largest dose',f:'maxDrops'},{n:'Settle time',f:'settle'}]},
+  {name:'Titrate', icon:'bolt', rows:[{n:'Mode',t:'atmode'},{n:'Titrant',t:'titrant'},{n:'Titrant strength',f:'titrantMeq'},{n:'Sample volume',f:'sampleMl'},{n:'Sample type',t:'skind'},{n:'Opening dose',f:'openDrops'},{n:'Expected titrant',f:'expectUl'},{n:'Max titrant',f:'maxMl'},{n:'Endpoint band',f:'band'},{n:'Endpoint target',f:'target'},{n:'Stability window',f:'stableWin'},{n:'Allowed drift',f:'stableMv'},{n:'Approach factor',f:'approach'},{n:'Largest dose',f:'maxDrops'},{n:'Settle time',f:'settle'}]},
   {name:'Pump', icon:'drop', rows:[{n:'Pump controls',t:'pump'},{n:'Power sense (D5)',t:'psense',inst:true}]},
   {name:'Display & clock', icon:'display', rows:[{n:'Main readout',t:'mode'},{n:'Brightness',t:'bright'},{n:'Date',f:'date'},{n:'Time',f:'time'}]},
   {name:'Service', icon:'gear', screen:'service', rows:[]},
@@ -1558,7 +1599,7 @@ const FIELD={
                   else if (v<=0) S.pStatus='Enter the mL you collected';
                   else { const was=S.ulStep; S.ulStep=v*1000/S.pTotal; S.pStatus='Cal: '+was.toFixed(4)+' -> '+S.ulStep.toFixed(4)+' uL/step  ('+v.toFixed(2)+' mL / '+S.pTotal+' steps)'; } }},
   date:{title:'Set date',hint:'Format: YYYYMMDD (e.g. 20260725)',pre:()=>dateStr(S.t).replace(/-/g,''),get:()=>dateStr(S.t),set:v=>{ const s=String(Math.round(v)); if (s.length!==8) return; const x=tm(S.t); const d=new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8),x.h,x.mi,x.s); if (!isNaN(d)) S.t=Math.floor(d.getTime()/1000)+(S.t%1); }},
-  time:{title:'Set time',hint:'Format: HHMM (24-hour, e.g. 1435)',pre:()=>timeStr(S.t).replace(':',''),get:()=>timeStr(S.t,true),set:v=>{ const n=Math.round(v); if (n<0||n>2359||n%100>59) return; const x=tm(S.t); S.t=Math.floor(new Date(x.y,x.mo-1,x.d,Math.floor(n/100),n%100,0).getTime()/1000); }},
+  time:{title:'Set time',hint:'Format: HHMM (24-hour, e.g. 1435)',pre:()=>timeStr(S.t).replace(':',''),get:()=>timeStr(S.t,true)+(clockUnset()?'  (not set)':S.rtcRestores?'  (check the clock\'s coin cell)':''),set:v=>{ const n=Math.round(v); if (n<0||n>2359||n%100>59) return; const x=tm(S.t); S.t=Math.floor(new Date(x.y,x.mo-1,x.d,Math.floor(n/100),n%100,0).getTime()/1000); }},
   pin:{title:'Service PIN',hint:'Enter the service PIN to unlock',mask:true,pre:()=>''},
   newpin:{title:'New service PIN',hint:'4 to 6 digits',mask:true,pre:()=>''},
   calInt:{title:'Calibration interval',hint:'days (90 = 3 months, 180 = 6 months, 0 = off)',pre:()=>S.calInt,set:v=>{S.calInt=clamp(Math.round(v),0,730); S.svcStatus=S.calInt?'Interval set to '+S.calInt+' days':'Reminder turned off'; serviceLog('interval changed');}},
@@ -1606,6 +1647,7 @@ function renderConfig(){
         d.appendChild(seg); box.appendChild(d);
         const note=document.createElement('div'); note.className='cnote'; note.textContent=atModeName(cur)+': '+atModeDescribe(); box.appendChild(note); return; }
       case 'titrant': v.textContent=titrantName(); d.onclick=()=>{ titrantNext(); renderConfig(); }; break;
+      case 'skind': v.textContent=sampleKindName(); d.onclick=()=>{ sampleKindNext(); renderConfig(); }; break;   // 0.9.63
       case 'psense': v.textContent=!S.pPowerSense?'Off':S.pPowerOk?'On - powered':'On - NO POWER'; v.style.color=!S.pPowerSense?'#8B98A9':S.pPowerOk?'#4ADE80':'#F87171';
         d.onclick=()=>{ S.pPowerSense=!S.pPowerSense; S.pPowerOk=!S.pPowerSense||S.pPower; renderAll(); }; break;
     }
@@ -1640,7 +1682,7 @@ function key(k){
   else if (edText.length<10) edText+=k;
   renderEd();
 }
-function closeEd(){ $('editor').classList.remove('on'); edField=null; }
+function closeEd(){ $('editor').classList.remove('on'); edField=null; if ($('confirm').classList.contains('on') && $('cfRows').style.display!=='none') riRender(); }   // 0.9.63: the Run details rows under the keypad
 function applyEdit(){
   const f=edField; closeEd();
   if (f==='pin'){ const ok=tryUnlock(edText); if (ok && S.afterUnlock){ const next=S.afterUnlock; S.afterUnlock=null; openEditor(next); } else S.afterUnlock=null; renderAll(); return; }
@@ -1654,7 +1696,7 @@ function applyEdit(){
 // ------------------------------------------------------------------ confirm dialog
 let cfAction=null;
 let cfAlt=null;
-function confirmBox(q,s,fn,altLabel,altFn){ $('cfQ').textContent=q; $('cfS').textContent=s; cfAction=fn; cfAlt=altFn||null;
+function confirmBox(q,s,fn,altLabel,altFn){ $('cfQ').textContent=q; $('cfS').textContent=s; cfAction=fn; cfAlt=altFn||null; $('cfRows').style.display='none'; $('cfYes').textContent='Confirm';
   const three=!!(altLabel&&altFn); $('cfAlt').style.display=three?'':'none'; $('cfAlt').textContent=altLabel||''; $('confirm').querySelector('.bb').classList.toggle('three',three); $('confirm').classList.add('on'); }
 $('cfNo').onclick=()=>{ $('confirm').classList.remove('on'); cfAction=null; cfAlt=null; };
 $('cfAlt').onclick=()=>{ $('confirm').classList.remove('on'); const a=cfAlt; cfAction=null; cfAlt=null; if (a) a(); renderAll(); };
@@ -1672,16 +1714,20 @@ function show(s){
   S.screen=s;
   document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id===s));
   document.querySelectorAll('#nav .it').forEach(e=>e.classList.toggle('on',e.dataset.s===RAIL[s]));
+  menu(false);   // never left open over a screen change (0.9.64)
   renderAll();
 }
-// the rail item of the screen showing is its Back: a Config group -> the menu, Titration runs -> the Files menu (0.9.28)
-document.querySelectorAll('#nav .it').forEach(e=>e.onclick=()=>{ const s=e.dataset.s;
+// 0.9.64: the menu button opens the drawer over the screen; a tap outside, or on its header, closes it
+function menu(open){ $('nav').classList.toggle('open',open); $('navBack').classList.toggle('open',open); }
+$('menuBtn').onclick=()=>menu(true); $('navBack').onclick=()=>menu(false); $('navHead').onclick=()=>menu(false);
+// the drawer item of the screen showing is its Back: a Config group -> the menu, Titration runs -> the Files menu (0.9.28)
+document.querySelectorAll('#nav .it').forEach(e=>e.onclick=()=>{ const s=e.dataset.s; menu(false);
   if (s===S.screen){ if (s==='config') S.cfgGroup=-1; if (s==='files') S.fiRuns=false; renderAll(); return; }
   show(s); });
 $('hMode').onclick=()=>{ S.showAbs=!S.showAbs; renderAll(); };
 $('bTitr').onclick=()=>show('manual');   // Home's Manual Titration opens the screen; the run starts there (0.9.42)
 // Manual Titration screen: Start/Stop (stopping halts a prime or dose too), Prime (toggles), 1 drop / Dose (open a run if none)
-$('bMRun').onclick=()=>{ if (S.run&&S.run.active && S.pRun && !atRunning()) pumpHalt('Stopped'); titrToggle(); renderAll(); };
+$('bMRun').onclick=()=>{ if (!(S.run&&S.run.active)){ runInfoBox('Start a manual run?', ()=>{ titrToggle(); renderAll(); }, true); return; } if (S.pRun && !atRunning()) pumpHalt('Stopped'); titrToggle(); renderAll(); };   // 0.9.63: run details first
 $('bMPrime').onclick=()=>{ if (atRunning()) return; if (S.pRun && !S.pCont) return; prime(+1); renderAll(); };
 $('bMDrop').onclick=()=>{ if (S.pRun || atRunning()) return; if (!(S.run&&S.run.active)) titrToggle(); if (!(S.run&&S.run.active)) return renderAll(); if (pumpBusy()) return renderAll(); const n=Math.max(1,Math.round(S.ulDrop/S.ulStep)); pumpStart(+1,n,S.sps,true); S.pStatus='1 drop = '+n+' steps'; renderAll(); };
 $('bMDose').onclick=()=>{ if (atRunning()) return; if (S.pRun){ if (!S.pCont) pumpHalt('Stopped'); return renderAll(); } if (!(S.run&&S.run.active)) titrToggle(); if (!(S.run&&S.run.active)) return renderAll(); if (pumpBusy()) return renderAll(); pumpStart(+1,S.doseSteps,S.sps,true); S.pStatus='Dosing '+S.doseSteps+' steps'; renderAll(); };
@@ -1689,13 +1735,34 @@ $('bHAuto').onclick=()=>autoAsk(()=>{ autoToggle(); if (atRunning()) show('titra
 $('bZero').onclick=()=>confirmBox('Zero the reading?','Sets the current value as the new zero.',()=>{ if (S.fault) return; if (S.run&&S.run.active) S.run.dirty=true; S.zero=S.raw; });
 $('bMode').onclick=()=>{ atModeNext(); renderAll(); };
 // autotitr_ask(): the confirmation, then `go` - the plain toggle on Titrate, Home's version that then opens Titrate
+// 0.9.63: the Run details dialog - the confirm box with four tappable rows (Sample type, Sample volume, Titrant, Expected titrant) over the usual line about the doses
+let riManual=false;
+function riSub(){
+  const act=S.run&&S.run.active;
+  if (riManual) return 'Manual run: you dose by hand from this screen. The run file records the rows above.';
+  const offerUl = atLastOffer(), offer = S.expectUl<=0 && offerUl>0, scaled = offer && S.sampleMl>0 && S.lastMl>0 && Math.abs(S.sampleMl-S.lastMl)>0.5;   // 0.9.52/0.9.53
+  return atModeName(atMode())+' mode. '+(S.expectUl>0 ? 'Expected titrant '+S.expectUl.toFixed(0)+' uL: the pump doses '+(0.75*S.expectUl).toFixed(0)+' uL to open, then steps of up to '+Math.max(0.25*S.expectUl,2*S.ulDrop).toFixed(0)+' uL, ' : 'The pump doses titrant into the sample: '+S.openDrops+' drops to open, then as needed, ')+S.maxMl.toFixed(1)+' mL at most in all'+(act?' (titrant already added counts)':'')+'.'+(!offer?'':scaled?' Use last: the last result, scaled to this sample volume.':' Use last: the last result is the expected amount for this run.');
+}
+function riRender(){
+  const box=$('cfRows'); box.innerHTML='';
+  const rows=[['Sample type', sampleKindName(), ()=>{ sampleKindNext(); riRender(); }],
+              ['Sample volume', S.sampleMl>0?S.sampleMl.toFixed(0)+' mL':'not set', ()=>openEditor('sampleMl')],
+              ['Titrant', titrantName()+(S.titrantMeq>0?', '+S.titrantMeq.toFixed(2)+' meq/L':', strength not set'), ()=>{ titrantNext(); riRender(); }],
+              ['Expected titrant', S.expectUl>0?S.expectUl.toFixed(0)+' uL':'not set', ()=>openEditor('expectUl')]];
+  for (const [n,v,fn] of rows){ const d=document.createElement('div'); d.className='rr'; const a=document.createElement('span'); a.textContent=n; const b=document.createElement('span'); b.className='v'; b.textContent=v; if (n==='Sample volume' && !(S.sampleMl>0)) b.style.color='#FBBF24'; d.appendChild(a); d.appendChild(b); d.onclick=fn; box.appendChild(d); }
+  $('cfS').textContent=riSub();
+  const offerUl=atLastOffer(), offer=!riManual && S.expectUl<=0 && offerUl>0;
+  $('cfAlt').style.display=offer?'':'none'; $('cfAlt').textContent='Use '+offerUl.toFixed(0)+' uL'; $('confirm').querySelector('.bb').classList.toggle('three',offer);
+}
+function runInfoBox(q, go, manual){
+  riManual=manual; S.useLast=false;
+  confirmBox(q, '', go, null, manual?null:()=>{ S.useLast=true; go(); });
+  $('cfRows').style.display=''; $('cfYes').textContent='Start'; riRender();
+}
 function autoAsk(go){
   if (atRunning() || S.fault || pMissing() || (S.exp && !(S.run&&S.run.active)) || S.ulStep<=0 || S.ulDrop<=0){ go(); return; }
   const act=S.run&&S.run.active;
-  const offerUl = atLastOffer(), offer = S.expectUl<=0 && offerUl>0, scaled = offer && S.sampleMl>0 && S.lastMl>0 && Math.abs(S.sampleMl-S.lastMl)>0.5;   // 0.9.52/0.9.53
-  S.useLast=false;
-  confirmBox(act?'Hand this run to Auto?':'Start auto-titration?',atModeName(atMode())+' mode'+(S.sampleMl>0?', '+S.sampleMl.toFixed(0)+' mL sample':', sample volume not set')+'. '+(S.expectUl>0 ? 'Expected titrant '+S.expectUl.toFixed(0)+' uL: the pump doses '+(0.75*S.expectUl).toFixed(0)+' uL to open, then steps of up to '+Math.max(0.25*S.expectUl,2*S.ulDrop).toFixed(0)+' uL, ' : 'The pump doses titrant into the sample: '+S.openDrops+' drops to open, then as needed, ')+S.maxMl.toFixed(1)+' mL at most in all'+(act?' (titrant already added counts)':'')+'.'+(!offer?'':scaled?' Use last: the last result, scaled to this sample volume.':' Use last: the last result is the expected amount for this run.'),go,
-    offer?'Use '+offerUl.toFixed(0)+' uL':null, offer?()=>{ S.useLast=true; go(); }:null);
+  runInfoBox(act?'Hand this run to Auto?':'Auto titrate?', go, false);
 }
 $('bAuto').onclick=()=>autoAsk(()=>{ autoToggle(); renderAll(); });
 $('tHealth').onclick=()=>{ S.histMsgHold=false; renderHist(); $('hist').classList.add('on'); };
@@ -1743,6 +1810,11 @@ document.querySelectorAll('.sc').forEach(b=>b.onclick=()=>{
     case 'bottle': S.bottleEmpty = v==='empty'; break;
     case 'sensor': S.sensor=v; break;
     case 'usb': S.usbIn = v==='in'; break;
+    // lost: what a clock chip with no backup cell shows after a power-off. dip: the chip restarts while the unit runs;
+    // the unit still knows the time, writes it back and counts it - only the note in Config > Time changes.
+    case 'clock': if (S.run && S.run.active){ toast('Not during a run'); break; }
+                  if (v==='dip'){ if (!clockUnset()){ S.rtcRestores=(S.rtcRestores||0)+1; toast('Clock chip restarted - time restored'); } }
+                  else { S.t = (v==='lost' ? Math.floor(new Date(2000,0,1,0,0,0).getTime()/1000) : Math.floor(Date.now()/1000)) + (S.t%1); if (v==='set') S.rtcRestores=0; } break;
     case 'ppower': S.pPower = v==='on'; break;
     case 'speed': S.speed=+v; break;
   }
@@ -1852,7 +1924,7 @@ function boot(){
   fresh(); seedHistory(); seedRuns();
   for (let i=0;i<8;i++) tick();
   hiDays=7; edField=null; $('editor').classList.remove('on'); $('confirm').classList.remove('on'); $('hist').classList.remove('on');
-  document.querySelectorAll('.sc').forEach(b=>b.classList.toggle('on',['anionic','ok','full','healthy','in','1','on'].includes(b.dataset.v)));
+  document.querySelectorAll('.sc').forEach(b=>b.classList.toggle('on',['anionic','ok','full','healthy','in','1','on','set'].includes(b.dataset.v)));
   viewing=null; lastUnitCount=-1; applyBright(); show('home'); acc=0; lastReal=performance.now();
 }
 buildMenu(); buildFilesMenu(); buildKb(); boot();

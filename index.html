@@ -70,6 +70,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tour .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 @media (max-width:1000px){.tour{grid-template-columns:minmax(0,1fr)}.tour .acts{justify-content:flex-start}}
 
+.scen{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:clamp(14px,2vw,22px);font-size:14px}
+.scen[hidden]{display:none}
+.scen label{font-weight:700}
+.scen select{font:inherit;color:var(--on-basin);background:var(--basin-deep);border:1px solid var(--basin-line);border-radius:3px;padding:7px 10px;min-width:210px;cursor:pointer}
+.scen select:hover{border-color:var(--on-basin)}
+.scen option{background:#082A33;color:#EEF5F4}
 .frame{position:relative}
 .frame iframe{display:block;width:100%;height:600px;border:0;background:transparent;opacity:0;transition:opacity .6s ease}
 .frame iframe.ready{opacity:1}
@@ -83,16 +89,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 main :focus-visible,footer :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .sec{padding-block:clamp(40px,6vw,84px) 0}
 .sec > h2{font-size:clamp(34px,4.6vw,56px);margin-bottom:clamp(18px,2.4vw,30px)}
-.what{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px clamp(28px,5vw,80px);align-items:start}
-.what .desc{margin:0;font-size:clamp(17px,1.5vw,19.5px);line-height:1.6;max-width:64ch}
-.facts{list-style:none;margin:0;padding:0;font-weight:600}
-.facts li{padding:12px 0;border-top:1px solid var(--line)}
-.facts li:last-child{border-bottom:1px solid var(--line)}
-.caps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,80px);margin:clamp(28px,4vw,52px) 0 0}
-.caps div{border-top:2px solid var(--ink);padding:16px 0 30px}
-.caps dt{font-stretch:62%;font-weight:800;font-size:30px;line-height:1.05;margin-bottom:8px}
-.caps dd{margin:0;color:var(--muted);max-width:58ch}
-@media (max-width:820px){.what,.caps{grid-template-columns:minmax(0,1fr)}}
 table.glance{width:100%;border-collapse:collapse}
 table.glance th,table.glance td{padding:13px 0;border-top:1px solid var(--line);vertical-align:top;text-align:left}
 table.glance tr:last-child th,table.glance tr:last-child td{border-bottom:1px solid var(--line)}
@@ -122,7 +118,7 @@ table.glance td{color:var(--muted)}
 .kbar :focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
 @media (max-width:640px){.kbar .touch{display:none}}
 body.kiosk{overflow:hidden}
-body.kiosk .bar,body.kiosk .hero,body.kiosk .tour,body.kiosk .hint,body.kiosk main{display:none}
+body.kiosk .bar,body.kiosk .hero,body.kiosk .tour,body.kiosk .scen,body.kiosk .hint,body.kiosk main{display:none}
 body.kiosk .frame{position:fixed;inset:0 0 56px 0;background:#0B0F14}
 body.kiosk .frame iframe{height:100%}
 </style>
@@ -155,25 +151,22 @@ body.kiosk .frame iframe{height:100%}
       </div>
     </section>
 
+    <div class="scen" id="scen">
+      <label for="scSel">Scenario</label>
+      <select id="scSel"></select>
+      <button class="btn" id="scReset">Restart demo</button>
+    </div>
+
     <div class="frame" id="frame">
       <iframe id="f_scm" title="SCM virtual panel" src="scm_virtual_panel.html" scrolling="no"></iframe>
       <iframe id="f_pca" title="PCA virtual panel" scrolling="no" hidden></iframe>
       <div class="loading" id="loading">Loading the panel&hellip;</div>
     </div>
-    <p class="hint">Tap or click the screen as you would the real one. The controls beside it stand in for the plant, the sensor and the USB stick. Nothing here is stored or sent anywhere.</p>
+    <p class="hint">Tap or click the screen as you would the real one. Nothing here is stored or sent anywhere.</p>
   </div>
 </div>
 
 <main class="wrap">
-  <section class="sec">
-    <h2 class="disp">What it does</h2>
-    <div class="what">
-      <p class="desc" id="hDesc"></p>
-      <ul class="facts" id="hFacts"></ul>
-    </div>
-    <dl class="caps" id="caps"></dl>
-  </section>
-
   <section class="sec">
     <h2 class="disp">At a glance</h2>
     <table class="glance" id="glance"></table>
@@ -213,14 +206,6 @@ const PRODUCTS = {
   scm: {
     file:'scm_virtual_panel.html', title:'Streaming Current Monitor', name:'SCM Model 247',
     lead:'Continuous coagulant-demand measurement, with dose control built in.',
-    desc:'The SCM measures streaming current, the net electrical charge carried by the particles in a water sample, and reports it in millivolts. A reading near zero means the particle charge has been neutralised and the coagulant dose is right. A built-in PI controller can hold that reading at a setpoint by driving a metering pump over 4–20 mA, backed by alarm relays, a timed sensor clean cycle and about sixty days of logging on the instrument itself.',
-    facts:['±1000 mV, one reading a second','PI dose control, 4–20 mA to the pump','Sixty days of logs kept on the instrument'],
-    caps:[
-      ['Measure','Streaming current in millivolts, relative to a zero point or absolute. High and low alarms with hysteresis, each on its own relay.'],
-      ['Control the dose','A PI controller drives the metering pump over 4–20 mA. AUTO and MANUAL hand over without a bump, and a second output retransmits the reading.'],
-      ['Keep the sensor honest','Timed clean cycles with flush and recovery, a Signal Health grade taken from the sensor waveform during each flush, sensor-fault detection on a cut cable, and a diagnostic relay that calls for a person.'],
-      ['Keep the records','Every day’s readings stay on the instrument for about sixty days. Export a day, week or month to a USB stick as a spreadsheet file, along with the sensor-condition history.']
-    ],
     glance:[
       ['Measurement range','−1000 to +1000 mV (also shown as ±100.0 or ±10.00)'],
       ['Sensor input','4–20 mA; below 3.6 mA reported as a sensor fault'],
@@ -234,6 +219,16 @@ const PRODUCTS = {
       ['Signal Health history','One record every 12 hours, kept 60 days'],
       ['Clock','Battery-backed real-time clock']
     ],
+    defaults:[['process','normal'],['sensor','healthy'],['dac','on'],['flow','on'],['usb','in'],['clock','set'],['speed','1']],
+    scen:[
+      ['Normal running', []],
+      ['Reading drifts low', [{g:'process',v:'low'}]],
+      ['Reading drifts high', [{g:'process',v:'high'}]],
+      ['Noisy reading', [{g:'process',v:'noisy'}]],
+      ['Sensor fouling', [{g:'sensor',v:'fouling'}]],
+      ['Sensor cable cut', [{g:'sensor',v:'none'}]],
+      ['Calibration due', [{id:'bCalDue'}]]
+    ],
     tour:[
       {t:'Set an alarm', x:'Tap <kbd>Low alarm</kbd> and enter <kbd>-20</kbd> on the keypad. The status chip and the reading turn red and the low-alarm relay closes.'},
       {t:'Watch a clean cycle', x:'Tap <kbd>Manual clean</kbd>, then open <kbd>Trend</kbd> and choose the <kbd>1 m</kbd> window: red flush, green recovery, and the reading held while the sensor is cleaned.', act:[{g:'speed',v:'10'}], al:'Speed up time ×10'},
@@ -242,20 +237,12 @@ const PRODUCTS = {
       {t:'Cut the cable', x:'A cut cable reads under 4 mA, so the panel shows <kbd>SENSOR FAULT</kbd> and dashes instead of a number, drops the controller to MANUAL and closes the diagnostic relay.', act:[{g:'sensor',v:'none'}], al:'Cut the sensor cable'},
       {t:'Plant stops', x:'With a flow switch on the digital input (<kbd>Config → Inputs & outputs → Digital input 1</kbd>), no flow holds the reading and the dose instead of chasing a still sample.', act:[{g:'sensor',v:'healthy'},{g:'flow',v:'off'}], al:'Open the flow switch'},
       {t:'Service reminder', x:'Tap the flashing <kbd>CAL DUE</kbd> badge, unlock with the demo PIN <kbd>0000</kbd>, then <kbd>Mark calibrated</kbd>.', act:[{g:'flow',v:'on'},{id:'bCalDue'}], al:'Make calibration due'},
-      {t:'Take the data with you', x:'Open <kbd>Files</kbd>, then <kbd>Data logging</kbd>, then <kbd>Export data</kbd>, and pick <kbd>Last day</kbd>. The export appears in the file list beside the screen; tap it to read the spreadsheet.'}
+      {t:'Take the data with you', x:'Open <kbd>Files</kbd>, then <kbd>Data logging</kbd>, then <kbd>Export data</kbd>, and pick <kbd>Last day</kbd>. The instrument copies that day’s readings to the USB stick as a spreadsheet file.'}
     ]
   },
   pca: {
     file:'pca_virtual_panel.html', title:'Particle Charge Analyzer', name:'PCA Model 247',
     lead:'Bench-top particle charge measurement, with automatic titration.',
-    desc:'The PCA measures the electrical charge carried by the particles in a liquid sample and reports it in millivolts: negative for an anionic sample, positive for a cationic one. Its built-in pump can titrate the sample with a titrant of opposite charge, added in small controlled doses until the reading reaches zero. The volume of titrant needed is the result, a direct measure of the sample’s charge demand. Every run is recorded second by second and kept on the instrument.',
-    facts:['±1000 mV, polarity shown in colour','Automatic titration to the charge-neutral point','About 600 runs stored on the instrument'],
-    caps:[
-      ['Measure','Particle charge in millivolts, coloured by polarity: blue cationic, red anionic. Relative to the last zero point, or absolute.'],
-      ['Titrate automatically','Doses of opposite-charge titrant shrink as the reading closes on zero. The instrument waits for the sample to settle after each dose and stops at the endpoint. Manual runs are recorded too.'],
-      ['Built-in pump','A stepper-driven peristaltic pump delivers single drops, set doses or continuous flow, calibrated in microlitres per motor step.'],
-      ['Keep the records','Every finished run is kept on the instrument, about 600 runs, with a results log. Each run exports as one spreadsheet file: the result, the run conditions and the full curve.']
-    ],
     glance:[
       ['Measurement range','−1000 to +1000 mV'],
       ['Sensor input','4–20 mA; below 3.6 mA reported as a sensor fault'],
@@ -269,9 +256,18 @@ const PRODUCTS = {
       ['Signal Health history','One record every 12 hours, kept 60 days'],
       ['Clock','Battery-backed real-time clock']
     ],
+    defaults:[['sample','anionic'],['titrant','ok'],['bottle','full'],['sensor','healthy'],['usb','in'],['clock','set'],['ppower','on'],['speed','1']],
+    scen:[
+      ['Anionic sample', [{g:'sample',v:'anionic'}]],
+      ['Cationic sample', [{g:'sample',v:'cationic'}]],
+      ['Near-neutral sample', [{g:'sample',v:'neutral'}]],
+      ['Empty titrant bottle', [{g:'bottle',v:'empty'}]],
+      ['Sensor cable cut', [{g:'sensor',v:'cut'}]],
+      ['Calibration due', [{id:'bCalDue'}]]
+    ],
     tour:[
       {t:'Run an automatic titration', x:'Open <kbd>Titrate</kbd>, tap <kbd>Auto Titrate</kbd> and <kbd>Confirm</kbd>. Watch the opening dose, the settling after each dose, and the doses shrinking as the reading closes on zero.', act:[{g:'speed',v:'10'}], al:'Speed up time ×10'},
-      {t:'Read the result', x:'When the run ends it is already stored on the unit. Open <kbd>Files</kbd>, then <kbd>Titration runs</kbd>, and press <kbd>Export run</kbd> to copy it to the stick. Tap it in the file list beside the screen to read the spreadsheet.'},
+      {t:'Read the result', x:'When the run ends it is already stored on the unit. Open <kbd>Files</kbd>, then <kbd>Titration runs</kbd>, and press <kbd>Export run</kbd> to copy it to the USB stick as a spreadsheet file.'},
       {t:'Empty titrant bottle', x:'Run again. The pump turns but nothing arrives, and after eight doses that together barely move the reading the titrator stops with <kbd>No response</kbd>.', act:[{g:'bottle',v:'empty'}], al:'Empty the bottle'},
       {t:'Cable cut during a run', x:'The run ends, Home shows <kbd>----</kbd> and <kbd>SENSOR FAULT</kbd>, and Start, Auto and ZERO stay dimmed until the cable is back.', act:[{g:'bottle',v:'full'},{g:'sensor',v:'cut'}], al:'Cut the sensor cable'},
       {t:'Relative and absolute', x:'Tap the yellow <kbd>RELATIVE</kbd> chip on Home to see the absolute reading; tap it again to go back.', act:[{g:'sensor',v:'healthy'}], al:'Repair the cable'},
@@ -292,23 +288,21 @@ function productFromUrl(){
 }
 
 /* ------------------------------------------------------------------ panels in frames
-   The panel pages are left exactly as they are. Because they sit in the same
-   folder, this page can reach into each frame to restyle the page around the
-   device, size the frame to its content, and press its scenario buttons for
-   the tour. Nothing inside #dev (the instrument screen itself) is touched.
+   The panel pages show the device alone (their bench controls need ?bench=1).
+   Because they sit in the same folder, this page can reach into each frame to
+   restyle the page around the device, size the frame to its content, and press
+   the panel's hidden scenario buttons for the tour and the Scenario list.
+   Nothing inside #dev (the instrument screen itself) is touched.
 
    CSS_EMBED mounts the screen in a painted steel door with four screws, after
-   the real front panel (hardware/front_panel), and sets the side controls in
-   this page's type and stage colours by overriding the panel page's tokens. */
+   the real front panel (hardware/front_panel). */
 const CSS_EMBED = `
-.head,.below{display:none!important}
+.head,.below,.side{display:none!important}
 body{background:transparent!important}
 html:root{--pg-bg:transparent!important;--pg-panel:transparent!important;--pg-text:#EEF5F4!important;--pg-muted:#A9C4C8!important;
-  --pg-line:rgba(255,255,255,.22)!important;--pg-accent:#EEF5F4!important;--pg-accent-ink:#0C3A46!important;
-  --pg-chip:transparent!important;--pg-code:rgba(0,0,0,.28)!important}
-body{font-family:Archivo,"Segoe UI",Arial,sans-serif!important;font-size:14.5px!important}
-.wrap{max-width:none!important;padding:0 0 34px!important}
-.grid{gap:20px 36px!important}
+  --pg-line:rgba(255,255,255,.22)!important}
+.wrap{max-width:940px!important;padding:0 0 34px!important}
+.grid{grid-template-columns:minmax(0,1fr)!important}
 .grid>div:first-child{padding:8.5% 7%;border-radius:5px;background:linear-gradient(180deg,#DDE0DC,#C3C8C4);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(0,0,0,.2),0 30px 50px -30px rgba(0,0,0,.7)}
 .stage{margin-inline:auto}
@@ -317,20 +311,12 @@ body{font-family:Archivo,"Segoe UI",Arial,sans-serif!important;font-size:14.5px!
   background:var(--s) top left,var(--s) top right,var(--s) bottom left,var(--s) bottom right;
   background-size:18px 18px;background-repeat:no-repeat}
 .bezel{border-radius:4px!important;box-shadow:0 0 0 2px rgba(0,0,0,.4),0 2px 0 3px rgba(255,255,255,.5)!important}
-.box{background:none!important;border:0!important;border-top:1px solid var(--pg-line)!important;border-radius:0!important;padding:14px 0 6px!important}
-.box h2{font-size:19px!important;font-weight:800!important;font-stretch:62%;letter-spacing:0!important;text-transform:none!important;color:var(--pg-text)!important}
-.sc,.pbtn{border-radius:3px!important}
-.sc.on{font-weight:700}
-.sc:hover,.pbtn:hover{border-color:var(--pg-text)!important}
-.sc:focus-visible,.pbtn:focus-visible{outline-color:#A6E4EA!important}
 @media (max-width:600px){.grid>div:first-child{padding:7% 5%}.stage::before{background-size:12px 12px;inset:calc(-9% - 6px) calc(-3.6% - 6px)}}
 `;
-const CSS_KIOSK = '.side{display:none!important}.grid{grid-template-columns:minmax(0,1fr)!important}'
-  + '.wrap{max-width:none!important;padding:0!important}html,body{overflow:hidden}'
+const CSS_KIOSK = '.wrap{max-width:none!important;padding:0!important}html,body{overflow:hidden}'
   + '.grid>div:first-child{padding:0!important;background:none!important;box-shadow:none!important;border-radius:0!important}'
   + '.stage::before{display:none}.bezel{box-shadow:none!important}'
   + '.stage{max-width:min(100%,calc(100vh*800/480))!important;margin:0 auto}';
-const FONT_HREF = 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap';
 const frames = { scm:$('f_scm'), pca:$('f_pca') };
 const ready = { scm:false, pca:false };
 let cur = 'scm', kiosk = false, lastAct = Date.now(), idleReset = false;
@@ -338,9 +324,6 @@ let cur = 'scm', kiosk = false, lastAct = Date.now(), idleReset = false;
 function doc(p){ try { return frames[p].contentDocument; } catch(e){ return null; } }
 function inject(p){
   const d = doc(p); if (!d || !d.head) return false;
-  if (!d.getElementById('mmx-font')){
-    const l = d.createElement('link'); l.id = 'mmx-font'; l.rel = 'stylesheet'; l.href = FONT_HREF; d.head.appendChild(l);
-  }
   let st = d.getElementById('mmx-embed');
   if (!st){ st = d.createElement('style'); st.id = 'mmx-embed'; d.head.appendChild(st); }
   st.textContent = stageCss() + CSS_EMBED + (kiosk ? CSS_KIOSK : '');
@@ -379,7 +362,7 @@ function onFrameLoad(p){
     f.style.background = '#EEF2F6';
   }
   f.classList.add('ready');
-  if (p === cur){ $('loading').hidden = true; fitFrame(p); renderStep(); }
+  if (p === cur){ $('loading').hidden = true; fitFrame(p); renderStep(); renderScen(); }
   fwLine();
 }
 const fw = { scm:'', pca:'' };
@@ -404,6 +387,31 @@ function canPress(p, acts){
 }
 function restart(p){ press(p, {id:'bReset'}); }
 
+/* ------------------------------------------------------------------ scenarios
+   One list in place of the panel's rows of buttons. Choosing an entry puts
+   every other condition back to normal first, then sets its own. */
+const selOf = a => '.sc[data-g="' + a.g + '"][data-v="' + a.v + '"]';
+function renderScen(){
+  const P = PRODUCTS[cur], s = $('scSel');
+  s.innerHTML = '<option value="" hidden>Set by the tour</option>'
+    + P.scen.map((x, i) => '<option value="' + i + '">' + x[0] + '</option>').join('');
+  s.value = '0';
+  $('scen').hidden = !(ready[cur] && canPress(cur, [{id:'bReset'}]));
+}
+function applyScen(i){
+  const P = PRODUCTS[cur], d = doc(cur), sc = P.scen[i];
+  if (!d || !sc) return;
+  const own = {}; sc[1].forEach(a => { if (a.g) own[a.g] = 1; });
+  P.defaults.forEach(x => {
+    if (own[x[0]]) return;
+    const el = d.querySelector(selOf({g:x[0], v:x[1]}));
+    if (el && !el.classList.contains('on')) el.click();
+  });
+  sc[1].forEach(a => press(cur, a));
+}
+$('scSel').addEventListener('change', e => { if (e.target.value !== '') applyScen(+e.target.value); });
+$('scReset').addEventListener('click', () => { restart(cur); step = 0; renderStep(); $('scSel').value = '0'; });
+
 /* ------------------------------------------------------------------ product switch */
 function show(p){
   if (!PRODUCTS[p]) p = 'scm';
@@ -415,7 +423,7 @@ function show(p){
   if (!frames[p].src){ frames[p].src = PRODUCTS[p].file; }
   $('loading').hidden = ready[p];
   if (ready[p]) fitFrame(p);
-  renderCopy(p); step = 0; renderNums(); renderStep();
+  renderCopy(p); step = 0; renderNums(); renderStep(); renderScen();
   document.title = PRODUCTS[p].name + ' virtual panel – MicroMetrix';
   const url = location.pathname + location.search + '#' + p;
   if (location.hash !== '#' + p) history.replaceState(null, '', url);
@@ -426,9 +434,7 @@ window.addEventListener('hashchange', () => { const p = productFromUrl(); if (p 
 function renderCopy(p){
   const P = PRODUCTS[p];
   $('hName').textContent = P.title; $('hModel').textContent = P.name + '.';
-  $('hLead').textContent = P.lead; $('hDesc').textContent = P.desc;
-  $('hFacts').innerHTML = P.facts.map(f => '<li>' + f + '</li>').join('');
-  $('caps').innerHTML = P.caps.map(c => '<div><dt>' + c[0] + '</dt><dd>' + c[1] + '</dd></div>').join('');
+  $('hLead').textContent = P.lead;
   $('glance').innerHTML = P.glance.map(r => '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td></tr>').join('');
 }
 
@@ -459,6 +465,7 @@ $('tNext').addEventListener('click', () => { step = (step+1) % PRODUCTS[cur].tou
 $('tDo').addEventListener('click', () => {
   const s = PRODUCTS[cur].tour[step];
   (s.act || []).forEach(a => press(cur, a));
+  $('scSel').value = '';
   $('frame').scrollIntoView({behavior:'smooth', block:'nearest'});
 });
 
@@ -488,14 +495,14 @@ function leaveKiosk(){
   else setKiosk(false);
 }
 $('kExit').addEventListener('click', leaveKiosk);
-$('kReset').addEventListener('click', () => { restart(cur); step = 0; renderStep(); });
+$('kReset').addEventListener('click', () => { restart(cur); step = 0; renderStep(); $('scSel').value = '0'; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && kiosk && !document.fullscreenElement) leaveKiosk(); });
 
 function touch(){ lastAct = Date.now(); idleReset = false; }
 ['pointerdown','touchstart','keydown'].forEach(ev => window.addEventListener(ev, touch, {passive:true}));
 setInterval(() => {
   if (!kiosk || idleReset) return;
-  if (Date.now() - lastAct > idleS*1000){ idleReset = true; restart(cur); step = 0; renderStep(); }
+  if (Date.now() - lastAct > idleS*1000){ idleReset = true; restart(cur); step = 0; renderStep(); $('scSel').value = '0'; }
 }, 5000);
 
 /* ------------------------------------------------------------------ go */
