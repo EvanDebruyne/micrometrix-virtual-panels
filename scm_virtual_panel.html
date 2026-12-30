@@ -260,7 +260,7 @@ html.bare .bezel{border-radius:0;box-shadow:none}
 <div class="wrap">
   <div class="head">
     <h1>SCM Model 247 &mdash; virtual panel</h1>
-    <div class="sub">Interactive simulation of the touchscreen, built from firmware v0.9.89. Tap the screen as you would the real one. No hardware, nothing is written anywhere.</div>
+    <div class="sub">Interactive simulation of the touchscreen, built from firmware v0.9.91. Tap the screen as you would the real one. No hardware, nothing is written anywhere.</div>
   </div>
 
   <div class="grid">
@@ -537,7 +537,7 @@ new ResizeObserver(fit).observe(stage); fit();
 // ------------------------------------------------------------------ state (mirrors the .ino globals)
 const DEF = { zero:97, alarmLow:-500, alarmHigh:500, deadband:10, avg:32, calVmin:0.491, calVmax:2.481, dac4:658, dac20:3285,
   cleanIntHr:1, flushS:60, recovS:60, sp:0, kp:1, ti:60, rev:true, dose4:13107, dose20:65535, bright:100,
-  outMin:0, outMax:100, pwrup:0, pwrupOut:0, startupMin:0, featPid:true, featClean:true, logInt:15, dispDiv:1, traces:7, calInt:90, pin:'0000' };   // the demo's own PIN - deliberately NOT the factory PIN, this page is public
+  outMin:0, outMax:100, pwrup:1, pwrupOut:0, softS:5, startupMin:0, featPid:true, featClean:true, logInt:15, dispDiv:1, traces:7, calInt:90, pin:'0000' };   // the demo's own PIN - deliberately NOT the factory PIN, this page is public
 const SPAN = 2000;   // the alarm deadband is a setting since 0.9.84 (S.deadband, default 10 mV)
 let S;
 function fresh(){
@@ -1064,7 +1064,7 @@ function renderHist(){
 const CFG_KEYS = [
   ['alarm_low_mv','alarmLow',-1000,1000,3], ['alarm_high_mv','alarmHigh',-1000,1000,3], ['alarm_deadband_mv','deadband',0,100,1], ['health_alarm_pct','healthLimit',0,100,0],
   ['avg_samples','avg',1,1000,0], ['pid_setpoint_mv','sp',-1000,1000,3], ['pid_action_reverse','rev',0,1,'b'], ['pid_gain','kp',0.01,100,3],
-  ['pid_integral_s','ti',0,3600,0], ['pid_output_min_pct','outMin',0,100,3], ['pid_output_max_pct','outMax',0,100,3], ['pid_powerup_mode','pwrup',0,2,0], ['pid_powerup_manual_pct','pwrupOut',0,100,3],
+  ['pid_integral_s','ti',0,3600,0], ['pid_output_min_pct','outMin',0,100,3], ['pid_output_max_pct','outMax',0,100,3], ['pid_powerup_mode','pwrup',0,2,0], ['pid_powerup_manual_pct','pwrupOut',0,100,3], ['pid_soft_start_s','softS',5,600,0],
   ['clean_interval_hr','cleanIntHr',0,168,3], ['startup_settle_min','startupMin',0,180,0], ['clean_flush_s','flushS',1,600,0], ['clean_recover_s','recovS',0,600,0],
   ['input1_function','di1Func',0,4,0], ['input1_active_closed','di1Low',0,1,'b'], ['input2_function','di2Func',0,4,0], ['input2_active_closed','di2Low',0,1,'b'],
   ['diag_relay_failsafe','frelayFs',0,1,'b'], ['alarm_relays_failsafe','arelayFs',0,1,'b'], ['relays_disabled','relayDisabled',0,7,0], ['display_divisor','dispDiv',1,100,0], ['brightness_pct','bright',10,100,0],
@@ -1079,7 +1079,7 @@ function cfgSay(ok,msg){ S.cfgIo=msg; S.cfgIoOk=ok; S.cfgIoAt=performance.now();
 function cfgExport(){
   if (!S.usb){ cfgSay(false,'No USB stick'); return; }
   const fmt=(v,p)=> p==='b' ? (v?1:0) : p ? (+v).toFixed(p) : Math.round(v);
-  const rows=['# MicroMetrix SCM Model 247 configuration','# GigaView firmware 0.9.89, exported '+dateStr(S.t)+' '+timeStr(S.t,true),'# One setting per line: name = value. Lines starting with # are ignored.',''];
+  const rows=['# MicroMetrix SCM Model 247 configuration','# GigaView firmware 0.9.91, exported '+dateStr(S.t)+' '+timeStr(S.t,true),'# One setting per line: name = value. Lines starting with # are ignored.',''];
   CFG_KEYS.forEach(k=>rows.push(k[0]+' = '+fmt(S[k[1]],k[4])));
   rows.push('','# Calibration of the sensor input and the 4-20 mA outputs. Import applies','# these too; Service > Factory reset restores the built-in values.');
   CAL_KEYS.forEach(k=>rows.push(k[0]+' = '+fmt(S[k[1]],k[2])));
@@ -1170,7 +1170,7 @@ const ICONS = {
 };
 const GROUPS = [
   {name:'Sensor & alarms', icon:'bell', rows:[ {n:'Low alarm', f:'alarmLow'}, {n:'High alarm', f:'alarmHigh'}, {n:'Alarm deadband', f:'deadband'}, {n:'Signal Health limit', f:'hlimit'}, {n:'Smoothing', f:'avg'}, {n:'Start-up settle time', f:'startupMin'} ]},
-  {name:'Dosing (PID)', icon:'drop', feat:'pid', rows:[ {n:'Setpoint', f:'sp'}, {n:'Controller action', t:'dir'}, {n:'Manual dose output', f:'manout'}, {n:'Gain', f:'kp'}, {n:'Integral time', f:'ti'}, {n:'Output minimum', f:'outMin'}, {n:'Output maximum', f:'outMax'}, {n:'Mode at power-up', t:'pwrup'}, {n:'Power-up manual output', f:'pwrupOut', vis:()=>S.pwrup===0} ]},
+  {name:'Dosing (PID)', icon:'drop', feat:'pid', rows:[ {n:'Setpoint', f:'sp'}, {n:'Controller action', t:'dir'}, {n:'Manual dose output', f:'manout'}, {n:'Gain', f:'kp'}, {n:'Integral time', f:'ti'}, {n:'Output minimum', f:'outMin'}, {n:'Output maximum', f:'outMax'}, {n:'Mode at power-up', t:'pwrup'}, {n:'Soft start time', f:'softS', vis:()=>S.pwrup!==0}, {n:'Power-up manual output', f:'pwrupOut', vis:()=>S.pwrup===0} ]},
   {name:'Cleaning', icon:'refresh', feat:'clean', rows:[ {n:'Clean every (0 = off)', f:'cleanIntHr'}, {n:'Flush time', f:'flushS'}, {n:'Recover time', f:'recovS'} ]},
   {name:'Inputs & outputs', icon:'io', rows:[ {n:'Digital input 1', t:'di1'}, {n:'Input 1 active when', t:'di1pol', vis:()=>S.di1Func!==0}, {n:'Digital input 2', t:'di2'}, {n:'Input 2 active when', t:'di2pol', vis:()=>S.di2Func!==0}, {n:'Diagnostic relay fail-safe', t:'frelay'}, {n:'Alarm relays fail-safe', t:'arelay'}, {n:'Low alarm relay', t:'ren', w2:0}, {n:'High alarm relay', t:'ren', w2:1}, {n:'Diagnostic relay output', t:'ren', w2:2}, {n:'Reading output module', t:'rtmod'}, {n:'Ethernet', t:'net'} ]},
   {name:'Display & clock', icon:'display', rows:[ {n:'Main readout', t:'mode'}, {n:'Display range', t:'range'}, {n:'Brightness', t:'bright'}, {n:'Date', f:'date'}, {n:'Time', f:'time'} ]},
@@ -1214,6 +1214,7 @@ const FIELD = {
   kp:{title:'PID gain', hint:'0.01 - 100', get:()=>S.kp.toFixed(3), set:v=>{S.kp=clamp(v,0.01,100);}},
   ti:{title:'PID integral time, s', hint:'1 - 3600  (0 = integral off)', get:()=>S.ti>0?S.ti+' s':'Off', set:v=>{S.ti=clamp(Math.round(v),0,3600);}},
   outMin:{title:'PID output min (%)', hint:'0 - 100, below max', get:()=>S.outMin.toFixed(1)+' %', set:v=>{S.outMin=clamp(v,0,Math.min(100,S.outMax-1));}},
+  softS:{title:'Soft start time, s', hint:'5 - 600. After power-up the last dose is held this long with a good sensor signal, then AUTO', get:()=>S.softS+' s', set:v=>{S.softS=clamp(Math.round(v),5,600);}},
   pwrupOut:{title:'Power-up manual output (%)', hint:'dose output the unit starts at in MANUAL (0 = pump stopped)', get:()=>S.pwrupOut.toFixed(1)+' %', set:v=>{S.pwrupOut=clamp(v,0,100);}},
   outMax:{title:'PID output max (%)', hint:'0 - 100, above min', get:()=>S.outMax.toFixed(1)+' %', set:v=>{S.outMax=clamp(v,S.outMin+1,100);}},
   manout:{title:'Manual dose output (%)', hint:'sets the pump in MANUAL mode', get:()=>S.out.toFixed(1)+' %', set:v=>{ if(!S.pidAuto) S.out=clamp(v,S.outMin,S.outMax); }},
@@ -1237,7 +1238,7 @@ function buildMenu(){
     r.onclick=()=>{ if (G.screen){ show(G.screen); return; } if (G.help){ $('help').classList.add('on'); return; } S.cfgGroup=i; renderConfig(); $('rows').scrollTop=0; };
     m.appendChild(r);
   });
-  const fw=document.createElement('div'); fw.className='crow2 ro'; fw.innerHTML='<span class="n">Firmware</span><span class="v" style="color:#8B98A9">v0.9.89</span>'; m.appendChild(fw);
+  const fw=document.createElement('div'); fw.className='crow2 ro'; fw.innerHTML='<span class="n">Firmware</span><span class="v" style="color:#8B98A9">v0.9.91</span>'; m.appendChild(fw);
 }
 // Calibration (0.9.80): the six numbers that tie the unit to its wiring, in one list behind the service PIN. Not on the Config menu: Service opens it.
 GROUPS.push({name:'Calibration', icon:'wrench', hidden:true, rows:[ {n:'Sensor input at 4 mA', f:'calVmin', cal:1}, {n:'Sensor input at 20 mA', f:'calVmax', cal:1}, {n:'Reading output, 4 mA point', f:'dac4', cal:1},
@@ -1264,7 +1265,7 @@ function renderConfig(){
       case 'range': v.textContent=S.dispDiv===100?'+/-10.00':S.dispDiv===10?'+/-100.0':'+/-1000 mV'; d.onclick=()=>{S.dispDiv=S.dispDiv===1?10:S.dispDiv===10?100:1;renderConfig();}; break;
       case 'bright': { d.classList.add('ro'); const w=document.createElement('span'); w.className='slider'; const inp=document.createElement('input'); inp.type='range'; inp.min=10; inp.max=100; inp.value=S.bright; inp.id='brightSl'; const lab=document.createElement('span'); lab.className='v'; lab.textContent=S.bright+' %'; inp.oninput=()=>{S.bright=+inp.value; lab.textContent=S.bright+' %'; applyBright();}; w.appendChild(inp); w.appendChild(lab); d.appendChild(w); box.appendChild(d); return; }
       case 'dir': v.textContent=S.rev?'Reverse':'Direct'; d.onclick=()=>{S.rev=!S.rev;renderConfig();}; break;
-      case 'pwrup': v.textContent=S.pwrup===2?'Auto':S.pwrup===1?'Last state':'Manual '+Math.round(S.pwrupOut)+'%'; d.onclick=()=>{S.pwrup=(S.pwrup+1)%3;renderConfig();}; break;
+      case 'pwrup': v.textContent=S.pwrup===2?'Auto after soft start':S.pwrup===1?'Last state':'Manual '+Math.round(S.pwrupOut)+'%'; d.onclick=()=>{S.pwrup=(S.pwrup+1)%3;renderConfig();}; break;
       case 'di1': v.textContent=['Off','Flow switch','Remote hold','Remote clean','Remote AUTO'][S.di1Func]; d.onclick=()=>{S.di1Func=(S.di1Func+1)%5;renderConfig();}; break;
       case 'di1pol': v.textContent=S.di1Low?'Contact closed':'Contact open'; d.onclick=()=>{S.di1Low=!S.di1Low;renderConfig();}; break;
       case 'di2': v.textContent=['Off','Flow switch','Remote hold','Remote clean','Remote AUTO'][S.di2Func]; d.onclick=()=>{S.di2Func=(S.di2Func+1)%5;renderConfig();}; break;
@@ -1341,7 +1342,7 @@ document.querySelectorAll('#nav .it').forEach(e=>e.onclick=()=>{
 $('bLow').onclick=()=>openEditor('alarmLow'); $('bHigh').onclick=()=>openEditor('alarmHigh');
 $('bZero').onclick=()=>confirm('Zero the reading?','The current reading becomes the new zero. Relative readings are measured from it.',()=>{S.zero=S.held;},'Zero');
 $('bClean').onclick=()=>{ if(S.cleanActive) return; confirm('Start a clean cycle?','Opens the flush valve for '+S.flushS+' s, then holds the reading for '+S.recovS+' s while the sensor recovers.',startClean,'Clean'); };
-$('bPid').onclick=()=>{ if(!S.doseReady || S.fault) return; openEditor('tomanual'); };
+$('bPid').onclick=()=>{ if(!S.doseReady) return; openEditor('tomanual'); };
 $('scmMode').onclick=askMode;
 $('bWin').onclick=()=>{ const i=ORDER.indexOf(S.trendScale); S.trendScale=ORDER[(i+1)%7]; renderTrend(); };
 $('bWinL').onclick=()=>{ const i=ORDER.indexOf(S.trendScale); if (i>0){ S.trendScale=ORDER[i-1]; renderTrend(); } };
@@ -1426,7 +1427,7 @@ function boot(){
   // process wandered, cleaned hourly, and the controller was in AUTO.
   S.t -= 86400; S.lastClean = S.t - 1800; S.phaseStart = S.t; S.lastSlot = -1; S.pidAuto=true; S.out=43; S.integ=43; S.usb=true; S.dist=0;
   for (let i=0;i<86400;i++){ if (i%1800===0) S.dist += (Math.random()-0.5)*60; stepSecond(true); }
-  S.pidAuto=false;  // boots MANUAL, as the real unit does
+  S.pidAuto=false;  // starts in MANUAL at the last dose (Mode at power-up: Last state, 0.9.90)
   hiDays=7; S.screen='scm'; edField=null; $('editor').classList.remove('on'); $('confirm').classList.remove('on'); $('hist').classList.remove('on');
   document.querySelectorAll('.sc').forEach(b=>b.classList.toggle('on',['normal','healthy','on','in','1','set'].includes(b.dataset.v) && b.dataset.g!=='flow' || (b.dataset.g==='flow' && b.dataset.v==='on')));
   applyBright(); renderUsb(); show(BOOT_SCREEN);
